@@ -37,6 +37,8 @@ const App = () => {
 
     <div className='overflow-x-hidden bg-charcoal-brown
     font-charon '>
+
+      {/* <SplashScreen/> */}
       
       <Hero/>
       <About/>
