@@ -67,7 +67,7 @@ const Hero = () => {
         relative bg-cover bg-center " >
           {/* the overlay */}
           <div className="absolute inset-0 bg-gradient-to-t
-          from-charcoal-brown via-charcoal-brown/50
+          from-charcoal-brown via-charcoal-brown/50 hero
           to-transparent md:via-transparent "></div>
             {/* navigation component */}
             <Navigation/>
