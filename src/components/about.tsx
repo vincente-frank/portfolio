@@ -82,10 +82,12 @@ const About = () => {
              "> [ 01 / about us] </h2>
             {/* about description */}
             <p className="pt-3 pb-12 tracking-widest leading-[2rem]
-            text-left text-[18px] about-lorem ">
+            text-left text-[18px] md:text-[2rem] md:leading-[4rem]
+            md:pr-[40rem] about-lorem ">
             We build what <span className="text-khaki-beige font-thin
             uppercase font-glitch saturate-200 tracking-[.3rem]
-            text-[1.3rem] ">a business runs on, </span>
+            text-[1.3rem] md:text-[3rem]
+             ">a business runs on, </span>
             and ship it.
             </p>
             {/* container div for about content */}

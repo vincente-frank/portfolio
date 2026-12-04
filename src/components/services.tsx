@@ -12,7 +12,6 @@ const Services = () => {
         let serviceSection = document.querySelector(".services")
         let title = document.querySelector(".services-title")
         let description = document.querySelector(".services-description")
-        let serviceDivs = gsap.utils.toArray<HTMLElement>(".service")
         let duration = 0.7
         gsap.defaults({duration:duration})
         const matchmedia = gsap.matchMedia()
@@ -22,22 +21,9 @@ const Services = () => {
         matchmedia.add( " (max-width: 799px) ", ()=> {
             serviceTimeline.from(title, {opacity:0, xPercent:-250})
             serviceTimeline.from(description, {opacity:0, y:80, ease:"back"})
-            serviceDivs.forEach( (serviceDiv)=> {
-                serviceTimeline.from(serviceDiv, {opacity:0, scale:0.3,
-                    stagger:0.05, y:80})
-            } )
         } );
 
-        // desktop view animation
-        matchmedia.add( " (min-width: 800px) ", ()=> {
-            serviceTimeline.from(title, {opacity:0, xPercent:-250})
-            serviceTimeline.from(description, {opacity:0, y:80, ease:"back"})
-            serviceDivs.forEach( (serviceDiv)=> {
-                serviceTimeline.from(serviceDiv, {opacity:0, scale:0.3,
-                    stagger:0.05, y:80, duration:0.5})
-            } )
-            
-        } )
+
 
         // scroll triggered animation
         ScrollTrigger.create({
@@ -64,8 +50,9 @@ const Services = () => {
             <h2 className="font-ubuntu font-black pt-12 pb-3 text-[26px]
             lowercase tracking-widest text-left services-title
              "> [02 / services] </h2>
-            <p className="pt-3 pb-12 tracking-widest leading-[2rem] text-left
-            text-[18px] services-description ">
+            <p className="pt-3 pb-12 tracking-widest leading-[2rem]
+            text-left text-[18px] md:text-[2rem] md:leading-[4rem]
+            md:pr-[22rem] services-description ">
             We provide end-to-end support, from the first concept to launch and
             continued growth.
             </p>
@@ -105,7 +92,7 @@ const Services = () => {
                 {/* mobile applicationdevelopment */}
                 <div className='p-3 border border-khaki-beige rounded-[.2rem]
                 hover:scale-103 duration-700 ease-in-out duration-700
-                cursor-pointer md:col-span-2 md:h-[15rem] service '>
+                cursor-pointer md:h-[15rem] service '>
                     {/* icons */}
                     <div className='flex items-center justify-between
                     py-3 '>
@@ -165,7 +152,7 @@ const Services = () => {
                 {/* support and growth */}
                 <div className='p-3 border border-khaki-beige rounded-[.2rem]
                 hover:scale-103 duration-700 ease-in-out duration-700
-                cursor-pointer service '>
+                cursor-pointer md:col-span-2 service '>
                     {/* icons */}
                     <div className='flex items-center justify-between
                     py-3 '>

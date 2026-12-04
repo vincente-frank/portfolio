@@ -1,9 +1,11 @@
 import { useState } from "react"
 import Questions from "../utils/questions"
-import { MinusCircleIcon, PlusCircleIcon } from "lucide-react"
+import { ChevronRightIcon, MinusCircleIcon, PlusCircleIcon } from "lucide-react"
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion"
+
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -54,39 +56,36 @@ const FAQ = () => {
                 The key information about our process, collaboration and
                 outcomes before you start a project.
             </p>
-            {/* faq questiond div container */}
-            <div className="grid grid-cols-1 items-center justify-center
-            md:px-[12rem] faq-container ">
-                {/* map trhough the questions array  */}
-                { Questions.map( (question, index) => (
-                    <div key={question.id}>
-                        {/* the question and icon div container */}
-                        <div className="flex items-center justify-between
-                        py-3 border border-olive-leaf rounded-[1rem] px-4 ">
-                            {/* the question */}
-                            <p className="leading-[2rem] md:text-[28px] md:leading-[2.5rem]
-                             "> {question.question} </p>
-                            {/* the icons */}
-                            <div>
-                                {active == index ? (
-                                    <PlusCircleIcon onClick={ ()=> setActive(null) }
-                                    className="cursor-pointer md:size-10 "/>
-                                ):(
-                                    <MinusCircleIcon onClick={ ()=> setActive(index) }
-                                    className="cursor-pointer md:size-10 "/>
-                                ) }
-                            </div>
+            
+            {/* the accordion for FAQ */}
+            <Accordion multiple={false} defaultValue={["item-1"]} >
+                { Questions.map( (question) => {
+                    return (
+                        <div>
+                            <AccordionItem key={question.value}
+                            value={question.value} >
+                                {/* the trigger question */}
+                                <AccordionTrigger className="flex-row-reverse
+                                items-center justify-end gap-3 py-3 hover:no-underline
+                                *:data-[slot=accordion-trigger-icon]:hidden">
+                                    <span className="text-white font-medium md:text-[1.6rem]
+                                    "> {question.trigger} </span>
+                                    <ChevronRightIcon className="text-muted-foreground
+                                    size-4 shrink-0 transition-transform duration-200
+                                    group-aria-expanded/accordion-trigger:rotate-90"/>
+                                </AccordionTrigger>
+                                {/* accordion content ie the answer */}
+                                <AccordionContent className="text-muted-foreground ps-7
+                                leading-relaxed">
+                                    <p className="md:text-[1.3rem] md:leading-[2rem]
+                                    md:pr-[26rem] "> {question.content} </p>
+                                </AccordionContent>
+                            </AccordionItem>
                         </div>
-                        {/* answer div */}
-                        <div className="py-3 md:pb-5 ">
-                            { active == index && (
-                                <p className="tracking-widest leading-[2rem] md:text-[26px]
-                                border-b pb-2 border-olive-leaf md:leading-[3rem] "> {question.answer} </p>
-                            ) }
-                        </div>
-                    </div>
-                ) ) }
-            </div>
+                    )
+                }) }
+            </Accordion>
+
 
         </section>
     </div>

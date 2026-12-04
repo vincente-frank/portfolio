@@ -59,14 +59,17 @@ const Projects = () => {
                 <div className='text-left md:text-right md:pt-[10rem]
                 md:col-span-7 '>
                     <p className='tracking-wide text-[18px] leading-[2rem] py-3
-                    md:text-[20px] md:leading-[2.5rem] project-description '>
-                        We combine strategic thinking, refined design and
-                        modern technology to create software that look great
-                        and deliver measurable value.
+                    md:text-[2rem] md:leading-[4rem] md:pt-16
+                    project-description '>
+                    We combine strategic thinking, refined design and
+                    modern technology to create software that look great
+                    and deliver measurable value.
                     </p>
                     <a href="#together"
-                    className="inline-block my-4 bg-olive-leaf px-2 py-1 rounded-[.3rem]
-                    font-thin project-link ">start a project</a>
+                    className="inline-block my-4 bg-olive-leaf px-2 py-1
+                    rounded-[.3rem] font-thin md:text-[1.3rem]
+                    project-link 
+                    ">start a project</a>
                 </div>
             </div>
             {/* projects */}

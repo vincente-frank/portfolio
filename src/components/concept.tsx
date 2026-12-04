@@ -56,7 +56,7 @@ const Concept = () => {
         ScrollTrigger.create({
             animation: tl,
             trigger: concept,
-            start: "top top",
+            start: "top 5%",
             end: "+=1200",
             pin: true,
             scrub: 1,
@@ -80,12 +80,14 @@ const Concept = () => {
             className="min-h-screen flex flex-col justify-center
             p-6 text-dusty-grey text-right concept ">
             <p className="text-left font-glitch py-12 font-thin
-            tracking-widest text-[32px] leading-[2.6rem]
+            tracking-widest text-[32px] leading-[2.6rem] md:text-[4rem]
+            md:leading-[5rem] md:pr-[30rem]
             concept-title">Small, senior-level product team.</p>
             <p
             ref={descriptionRef}
             className="text-[1.8rem] leading-[3rem] text-olive-leaf
-            concept-description ">
+            md:text-[2rem] md:leading-[4rem] text-right md:pl-[32rem]
+            md:pt-6 concept-description ">
             From concept to launch, we
             bring product visions to
             life through comprehensive
