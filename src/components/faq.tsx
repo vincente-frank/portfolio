@@ -1,6 +1,5 @@
-import { useState } from "react"
 import Questions from "../utils/questions"
-import { ChevronRightIcon, MinusCircleIcon, PlusCircleIcon } from "lucide-react"
+import { ChevronRightIcon } from "lucide-react"
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -12,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const FAQ = () => {
 
-    const [active, setActive] = useState<number | null>(null)
+    
 
     function faqAnimation ():gsap.core.Timeline {
         let faqSection = document.querySelector(".faq")
