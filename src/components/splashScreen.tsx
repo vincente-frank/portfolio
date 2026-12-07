@@ -18,9 +18,9 @@ import gsap from "gsap"
 
       <div>
         <section className="h-screen text-black
-        bg-olive-leaf flex items-center justify-center flex-col">
+        bg-white flex items-center justify-center flex-col">
           <img src="/vinjo-logo2.svg" alt="company logo"
-          className="rounded-full"/>
+          className="rounded-full w-full h-[26rem] md:h-[34rem] "/>
         </section>
       </div>
 

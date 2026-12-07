@@ -13,6 +13,7 @@ import Wasap from './components/wasap'
 import imagePreload from './utils/imagePreload'
 import { imagePathArray } from './utils/imageArray'
 import SplashScreen from './components/splashScreen'
+import BookShowCaseDEmo from './components/bookShowcaseDEmo'
 
 
 
@@ -29,9 +30,9 @@ const App = () => {
     } )
   }, [] )
 
-  // if (loading) {
-  //   return <SplashScreen/>
-  // }
+  if (loading) {
+    return <SplashScreen/>
+  }
 
   return (
 
@@ -49,6 +50,7 @@ const App = () => {
       <Together/>
       <Contacts/>
       <Footer/>
+      <BookShowCaseDEmo/>
       <Wasap/>
 
     </div>
