@@ -57,7 +57,7 @@ const Footer = () => {
                         <a href="#hero"
                         className="capitalize md:text-[20px] py-1 ">home</a>
                         <a href="#about"
-                        className="capitalize md:text-[20px] py-1 ">about me</a>
+                        className="capitalize md:text-[20px] py-1 ">about us</a>
                         <a href="#projects"
                         className="capitalize md:text-[20px] py-1 ">our works</a>
                         <a href="#faq"
