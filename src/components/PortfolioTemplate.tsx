@@ -120,6 +120,7 @@ function Navigation() {
   )
 }
 
+// hero function
 function Opening() {
   return (
     <section id="opening" className="op bg-[url('/hero3.webp')]
@@ -136,7 +137,8 @@ function Opening() {
             </h1>
           </div>
           <p className="op-lead">
-            We create modern software that strengthens your image, attracts clients and turn your business goals into real growth.
+            We create modern software that strengthens your image,
+            attracts clients and turn your business goals into real growth.
           </p>
           <div className="op-foot">
             <span aria-hidden="true" />
@@ -146,6 +148,8 @@ function Opening() {
           </div>
         </div>
       </div>
+      {/* end of hero section */}
+
       {/* about section */}
       <div className="op-two" id="about">
         <ul className="op-tiles" data-8b-items=":scope > li"
@@ -170,23 +174,26 @@ function Opening() {
              saturate-200 ">a business runs on,</span> and ship it.
           </p>
           <div className="op-about-details">
-            <h2 className="text-xl py-3 md:py-0 
-            ">we build web3, fintech and ai products</h2>
-            <p className="m-text op-para l-b">
+            <h2 className="text-xl py-3 md:py-0 text-[wheat]
+            saturate-200">we build web3, fintech and ai products</h2>
+            <p className="tracking-wide leading-[1.8rem] ">
               Vinjo is an African based software, product-oriented company that helps mid-sized businesses, organizations, enterprises and startups design, build, and scale mission-critical systems. We combine senoir-led teams, proven delivery frameworks, and AI-augmented development to deliver software faster-without compromising quality, reliability, security and speed.
             </p>
             <a className="bg-charcoal-brown px-2 py-1 text-center
-            text-khaki-beige w-[70%] rounded
-            " href="#contact
+            text-khaki-beige w-[70%] rounded md:w-[33%]
+             " href="#contact
             ">let&apos;s work together!</a>
           </div>
         </div>
       </div>
+      {/* end of about section */}
     </section>
   )
 }
 
+// services function
 function Services() {
+
   const items = [
     ['custom website development', 'Fast, responsive and conversion-focused websites for modern businesses. Every screen has a clear purpose.'],
     ['mobile app development', 'Modern and functional design tailored to your brand. We create experiences that feel intiutive and support business goals.'],
@@ -198,9 +205,11 @@ function Services() {
   return (
     <section id="services" className="sv" data-8b-section="services">
       <h2 className="m-text-2 sv-h">
-        <span className="l-a">[02 / services]</span>
+        <span className="l-a text-lg text-left
+        md:text-3xl font-black md:pb-4 ">[02 / services]</span>
       </h2>
-      <p className="m-text sv-intro l-b">We provide end-to-end support, from the first concept to launch and continued growth.</p>
+      <p className="m-text sv-intro l-b ">We provide end-to-end support,
+        from the very first concept to launch and continued growth.</p>
       <div className="sv-ledger">
         <span className="l-rule sv-rule" aria-hidden="true" data-8b-motion="rule" data-8b-enter="90%" />
         <ul className="sv-rows" data-8b-items=":scope > li">
@@ -219,32 +228,38 @@ function Services() {
   )
 }
 
+// concept function
 function Concept() {
   return (
-    <section id="principle" className="pc" data-8b-section="principle">
-      <p className="m-text-3 pc-cap l-b">Small, senior-level product team.</p>
-      <blockquote className="m-text-2 pc-q">
-        <span className="pc-l l-a" data-8b-motion="weigh" data-8b-enter="69%">From concept to</span>
-        <span className="pc-l l-b" data-8b-motion="weigh" data-8b-enter="69%">launch, we bring</span>
-        <span className="pc-l l-a" data-8b-motion="weigh" data-8b-enter="69%">product visions</span>
-        <span className="pc-l l-b" data-8b-motion="weigh" data-8b-enter="69%">to life through</span>
-        <span className="pc-l l-a" data-8b-motion="weigh" data-8b-enter="69%">comprehensive</span>
-        <span className="pc-l l-b" data-8b-motion="weigh" data-8b-enter="69%">development</span>
-        <span className="pc-l l-a" data-8b-motion="weigh" data-8b-enter="69%">strategies and</span>
-        <span className="pc-l l-b" data-8b-motion="weigh" data-8b-enter="69%">advanced</span>
-        <span className="pc-l l-a pc-in" data-8b-motion="weigh" data-8b-enter="69%">technologies<span className="pc-dot">.</span></span>
-      </blockquote>
+    <section id="principle" className="pc"
+    data-8b-section="principle">
+      <p className=" p-6 font-glitch text-khaki-beige tracking-wide
+      text-[2rem] md:text-[4rem] md:pr-[20rem]
+       ">Small, senior-level product team.</p>
+
+       <p className='px-6 font-kempt text-[1.6rem] text-right
+        md:text-[2rem] md:pl-[28rem] pt-12 '>
+        From concept to launch, we bring product
+        visions to life through comprehensive development
+        strategies and advanced technologies.
+        </p>
+
     </section>
   )
 }
 
+// frequently asked questions
 function Faq() {
   return (
     <section id="faq" className="fq" data-8b-section="faq">
       <h2 className="m-text-2 fq-h">
-        <span className="l-a">frequently asked questions</span>
+        <span className="l-a capitalize font-glitch tracking-widest
+        text-2xl md:text-[3rem] ">frequently asked questions</span>
       </h2>
-      <p className="m-text fq-intro l-b">The key information about our process, collaboration and outcomes before you start a project.</p>
+      <p className="m-text fq-intro l-b
+      ">The key information about our
+        process, collaboration and outcomes before you start
+        a project.</p>
       <div className="fq-list" data-8b-items=":scope > .fq-item">
         {Questions.map(question => (
           <div className="fq-item" key={question.value}>
@@ -263,22 +278,28 @@ function Faq() {
   )
 }
 
+// together section
 function Together() {
   return (
-    <section id="together" className="together" data-8b-section="together">
+    <section id="together" className="together"
+    data-8b-section="together">
       <div className="together-panel">
         <p className="m-text-3 l-b">your business deserves more</p>
-        <h2 className="m-text-2 together-title">Let&apos;s create together</h2>
-        <p className="m-text together-description">Tell us about your project and let&apos;s see how we can help your business grow.</p>
+        <h2 className="m-text-2 together-title
+        ">Let&apos;s create together</h2>
+        <p className="m-text together-description
+        ">Tell us about your project and let&apos;s 
+        see how we can help your business grow.</p>
         <div className="together-actions">
-          <a className="m-btn" href="#contact"><span className="m-btn__label">get in touch</span></a>
-          <a className="m-link" href="#services">explore services</a>
+          <a className="m-btn" href="#contact"><span
+          className="m-btn__label">get in touch</span></a>
         </div>
       </div>
     </section>
   )
 }
 
+// contacts section
 function Contact() {
   const [state, handleSubmit] = useForm('xnpdodar')
   const formRef = useRef<HTMLFormElement>(null)
@@ -302,45 +323,65 @@ function Contact() {
   return (
     <section id="contact" className="ct" data-8b-section="contact">
       <span id="contacts" className="contact-anchor" aria-hidden="true" />
-      <h2 className="m-text-2 ct-h"><span className="l-a">[ 04 / contacts]</span></h2>
-      <p className="m-text ct-question">Have a project in mind or a question for our team?</p>
-      <p className="m-text ct-intro">Send us a message and we will get back to you within a minute.</p>
+      <h2 className="m-text-2 ct-h"><span
+      className="l-a text-lg md:text-3xl ">[ 04 / contacts]</span></h2>
+
+      <p className="m-text ct-intro pb-6
+      "> Have a project in mind or a question for our team? <br />
+      Send us a message and we will get back to you within a minute.</p>
       <div className="ct-grid">
         <span className="l-rule ct-rule" aria-hidden="true" />
         <div className="ct-lines" data-8b-items=":scope > div">
           <div data-8b-motion="post" data-8b-enter="90%">
             <p className="m-text-3">Email</p>
-            <a className="m-link" href="mailto:vincentfrank5432@gmail.com">vincentfrank5432@gmail.com</a>
+            <a className="m-link"
+            href="mailto:vincentfrank5432@gmail.com"
+            >vincentfrank5432@gmail.com</a>
           </div>
           <div data-8b-motion="post" data-8b-enter="90%">
             <p className="m-text-3">Phone</p>
-            <a className="m-link" href="tel:+255766355608">+255 766 355 608</a>
+            <a className="m-link"
+            href="tel:+255766355608">+255 766 355 608</a>
           </div>
         </div>
         <div className="ct-right">
           <form ref={formRef} className="ct-form" onSubmit={submit}>
             <label className="m-field">
               <span className="m-field__label">your name</span>
-              <input className="m-field__input" type="text" placeholder="Frank Vincent" autoComplete="name" required name="name" />
+              <input className="m-field__input" type="text"
+              placeholder="Frank Vincent" autoComplete="name"
+              required name="name" />
             </label>
             <label className="m-field">
               <span className="m-field__label">phone number</span>
-              <input className="m-field__input" type="tel" placeholder="+2557 66 355 608" autoComplete="tel" required name="phone" />
+              <input className="m-field__input" type="tel"
+              placeholder="+2557 66 355 608" autoComplete="tel"
+              required name="phone" />
             </label>
             <label className="m-field ct-wide">
               <span className="m-field__label">email address</span>
-              <input className="m-field__input" type="email" placeholder="franknjolowelo@gmail.com" autoComplete="email" required name="email" />
+              <input className="m-field__input" type="email"
+              placeholder="franknjolowelo@gmail.com"
+              autoComplete="email" required name="email" />
             </label>
             <label className="m-field ct-wide">
-              <span className="m-field__label">project specifications</span>
-              <textarea className="m-field__input" name="message" rows={5} required placeholder="Tell us about the project type, it requirements and aesthetic expectations..." />
+              <span className="m-field__label"
+              >project specifications</span>
+              <textarea className="m-field__input"
+              name="message" rows={5} required
+              placeholder="Tell us about the project type, it requirements and aesthetic expectations..." />
             </label>
             <div className="ct-send">
-              <button className="m-btn" type="submit" disabled={state.submitting}>
-                <span className="m-btn__label">{state.submitting ? 'Sending...' : 'Send message'}</span>
+              <button className="m-btn" type="submit"
+              disabled={state.submitting}>
+                <span className="m-btn__label
+                ">{state.submitting ? 'Sending...' : 'Send message'}
+                </span>
               </button>
-              {showSuccess && <p className="m-text-3 ct-thanks" role="status">Message sent successfully, we&apos;ll call you shortly.</p>}
-              {state.errors && <p className="m-text-3" role="alert">Something went wrong. Please try again.</p>}
+              {showSuccess && <p className="m-text-3 ct-thanks"
+              role="status">Message sent successfully, we&apos;ll call you shortly.</p>}
+              {state.errors && <p className="m-text-3"
+              role="alert">Something went wrong. Please try again.</p>}
             </div>
           </form>
         </div>

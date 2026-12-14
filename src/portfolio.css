@@ -223,7 +223,7 @@ html {
   display: grid;
   align-items: center;
   padding: clamp(80px, 13vh, 140px) var(--space-1);
-  color: var(--color-1);
+  color: whitesmoke;
   background:
     linear-gradient(90deg, rgb(40 39 29 / 90%), rgb(40 39 29 / 55%)),
     url('/mountains.jpg') center / cover;
