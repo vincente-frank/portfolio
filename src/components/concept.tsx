@@ -86,7 +86,7 @@ const Concept = () => {
             <p
             ref={descriptionRef}
             className="text-[1.8rem] leading-[3rem] text-olive-leaf
-            md:text-[2rem] md:leading-[4rem] text-right md:pl-[32rem]
+            md:text-[2rem] md:leading-[4rem] text-right md:pl-[0rem]
             md:pt-6 concept-description ">
             From concept to launch, we
             bring product visions to

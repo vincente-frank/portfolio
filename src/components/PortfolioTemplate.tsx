@@ -122,7 +122,8 @@ function Navigation() {
 
 function Opening() {
   return (
-    <section id="opening" className="op" data-8b-section="opening">
+    <section id="opening" className="op bg-[url('/hero3.webp')]
+    bg-cover bg-center " data-8b-section="opening">
     <span id="hero" className="section-anchor" aria-hidden="true" />
       <div className="op-one">
         <span className="l-rule op-rule" aria-hidden="true" />
@@ -145,11 +146,13 @@ function Opening() {
           </div>
         </div>
       </div>
+      {/* about section */}
       <div className="op-two" id="about">
-        <ul className="op-tiles" data-8b-items=":scope > li" data-8b-fixed="4">
+        <ul className="op-tiles" data-8b-items=":scope > li"
+        data-8b-fixed="4">
           {projects.map((project, index) => (
             <li
-              className="op-tile"
+              className="op-tile md:hidden"
               key={project.image}
               style={{ '--opening-li-op-tile-translate-from-2': `${150 + index * 30}px` } as CSSProperties}
             >
@@ -157,17 +160,25 @@ function Opening() {
             </li>
           ))}
         </ul>
-        <div className="op-about-copy">
-          <p className="m-text-3 op-about-label l-b">[ 01 / about us]</p>
-          <p className="m-text-2 op-about-heading">
-            We build what <span className="op-about-highlight">a business runs on,</span> and ship it.
+        <div className="op-about-copy text-white bg-olive-leaf
+        p-6 ">
+          <p className="text-lg text-left op-about-label
+          md:text-3xl font-black md:pb-4 ">[ 01 / about us]</p>
+          <p className="op-about-headinga text-3xl tracking-wide
+          font-glitch ">
+            We build what <span className="op-about-highlight
+             saturate-200 ">a business runs on,</span> and ship it.
           </p>
           <div className="op-about-details">
-            <h2 className="m-text-4">we build web3, fintech and ai products</h2>
+            <h2 className="text-xl py-3 md:py-0 
+            ">we build web3, fintech and ai products</h2>
             <p className="m-text op-para l-b">
               Vinjo is an African based software, product-oriented company that helps mid-sized businesses, organizations, enterprises and startups design, build, and scale mission-critical systems. We combine senoir-led teams, proven delivery frameworks, and AI-augmented development to deliver software faster-without compromising quality, reliability, security and speed.
             </p>
-            <a className="m-link-2" href="#contact">let&apos;s work together!</a>
+            <a className="bg-charcoal-brown px-2 py-1 text-center
+            text-khaki-beige w-[70%] rounded
+            " href="#contact
+            ">let&apos;s work together!</a>
           </div>
         </div>
       </div>

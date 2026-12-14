@@ -38,11 +38,13 @@ const Hero = () => {
       <section id="hero"
       className="min-h-screen h-auto p-6 bg-[url('/hero3.webp')]
       bg-cover bg-center relative hero ">
-        {/* the overlay div  */}
-        <div className="absolute inset-0 bg-gradient-to-t 
-        from-charcoal-brown to-transparent ">
+        <div aria-hidden="true"
+        className="absolute inset-0 bg-charcoal-brown/45 "></div>
+        <div aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r
+        from-charcoal-brown/80 via-charcoal-brown/60 to-transparent "></div>
         {/* the content div  */}
-        <div className="relative font-charon p-6 text-dusty-grey
+        <div className="relative z-10 font-charon p-6 text-dusty-grey
         text-left ">
           {/* navigation component */}
           <Navigation/>
@@ -72,7 +74,6 @@ const Hero = () => {
           className=" bg-olive-leaf px-2 py-1 inline-block mt-6
           rounded font-nunito tracking-wide text-[18px]
           md:text-[1.4rem] project ">start a project</a>
-        </div>
         </div>
       </section>
     </div>

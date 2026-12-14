@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from 'react'
+import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -29,14 +29,14 @@ const projects = [
   },
 ]
 
+const projectRows = [projects, [...projects].reverse()]
+
 const Projects = () => {
   const section = useRef<HTMLElement>(null)
-  const globe = useRef<HTMLUListElement>(null)
 
   useGSAP(() => {
     const sectionElement = section.current
-    const globeElement = globe.current
-    if (!sectionElement || !globeElement || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!sectionElement || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return
     }
 
@@ -52,14 +52,7 @@ const Projects = () => {
       .from(sectionElement.querySelector('.projects-kicker'), { opacity: 0, y: 30, duration: 0.6 })
       .from(sectionElement.querySelector('.projects-title'), { opacity: 0, y: 40, duration: 0.6 }, '-=0.25')
       .from(sectionElement.querySelector('.projects-copy'), { opacity: 0, y: 40, duration: 0.6 }, '-=0.25')
-      .from(globeElement, { opacity: 0, y: 50, duration: 0.8 }, '-=0.2')
-
-    gsap.to(globeElement, {
-      rotationY: '+=360',
-      duration: 36,
-      ease: 'none',
-      repeat: -1,
-    })
+      .from(sectionElement.querySelectorAll('.projects-marquee'), { opacity: 0, y: 30, duration: 0.7, stagger: 0.15 }, '-=0.2')
   }, { scope: section })
 
   return (
@@ -91,32 +84,53 @@ const Projects = () => {
         </div>
       </div>
 
-      <div className="projects-globe-stage" aria-label="Featured project showcase">
-        <ul className="projects-globe" ref={globe} aria-label="Featured projects">
-          {projects.map((project, index) => {
-            const style: CSSProperties = {
-              backgroundImage: `url("${project.image}")`,
-              transform: `translate(-50%, -50%) rotateY(${index * 90}deg) translateZ(var(--projects-globe-radius))`,
-            }
-
-            return (
-              <li className="projects-globe-card" key={project.href} style={style}>
-                <div className="projects-globe-card-content">
-                  <p className="projects-globe-card-title">{project.title}</p>
-                  <a
-                    className="projects-globe-card-link"
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit ${project.title}`}
-                  >
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+      <div className="projects-marquees" aria-label="Featured projects">
+        {projectRows.map((row, rowIndex) => (
+          <div
+            className={`projects-marquee projects-marquee--${rowIndex + 1}`}
+            key={`row-${rowIndex + 1}`}
+            role="region"
+            aria-label={`Projects row ${rowIndex + 1}`}
+          >
+            <div className="projects-marquee-track">
+              {[0, 1].map(copyIndex => (
+                <ul
+                  className="projects-marquee-group"
+                  key={`row-${rowIndex + 1}-copy-${copyIndex + 1}`}
+                  aria-hidden={copyIndex === 1}
+                >
+                  {row.map(project => (
+                    <li className="projects-marquee-item" key={`${copyIndex}-${project.href}`}>
+                      <a
+                        className="projects-card"
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${project.title}`}
+                        tabIndex={copyIndex === 1 ? -1 : undefined}
+                      >
+                        <img
+                          className="projects-card-image"
+                          src={project.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span className="projects-card-overlay" aria-hidden="true" />
+                        <span className="projects-card-content">
+                          <span className="projects-card-title">{project.title}</span>
+                          <span className="projects-card-action" aria-hidden="true">
+                            <ArrowUpRight />
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   )
