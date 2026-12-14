@@ -131,6 +131,11 @@ html {
   max-width: 16ch;
 }
 
+#principle .pc-reveal-char {
+  opacity: 0.2;
+  will-change: opacity;
+}
+
 #clients .cl-project {
   color: var(--color-1);
 }
@@ -169,22 +174,50 @@ html {
 
 #contact .ct-h {
   margin-bottom: 24px;
+  font-size: clamp(16px, 1.3vw, 18px);
 }
 
 #contact .ct-intro,
 #contact .ct-question {
   max-width: 62ch;
   margin: 0 var(--space-1) 14px calc(var(--space-3) + var(--space-4));
-  font-size: clamp(17px, 1.5vw, 22px);
+  font-size: clamp(18px, 1.6vw, 24px);
 }
 
 #contact .ct-question {
   margin-bottom: clamp(72px, 14vh, 140px);
 }
 
+#contact .ct-lines > div {
+  min-width: 0;
+}
+
+#contact .ct-lines .m-text-3 {
+  font-size: 13px;
+}
+
+#contact .ct-lines a {
+  overflow-wrap: anywhere;
+  font-size: clamp(16px, 1.1vw, 18px);
+}
+
 #contact .ct-right {
   display: grid;
   align-content: start;
+}
+
+#footer .ft-tag,
+#footer .ft-nav-label {
+  font-size: 13px;
+}
+
+#footer .ft-brand .m-link,
+#footer .ft-links .m-link {
+  font-size: clamp(16px, 1.1vw, 18px);
+}
+
+#footer .ft-bottom {
+  font-size: 13px;
 }
 
 #footer .ft-brand {
@@ -596,6 +629,11 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  #principle .pc-reveal-char {
+    opacity: 1 !important;
+    will-change: auto;
   }
 
   *,

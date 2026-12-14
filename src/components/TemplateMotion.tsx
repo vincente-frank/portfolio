@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 
 export default function TemplateMotion() {
   useEffect(() => {
+    document.documentElement.classList.add('has-scroll-reveal')
+
     const groups = document.querySelectorAll<HTMLElement>('[data-8b-items]')
     groups.forEach(group => {
       const selector = group.getAttribute('data-8b-items')
@@ -18,10 +20,25 @@ export default function TemplateMotion() {
       }
     })
 
-    const targets = document.querySelectorAll<HTMLElement>('[data-8b-motion]')
+    const targets = document.querySelectorAll<HTMLElement>('[data-8b-motion], [data-scroll-reveal]')
+    const storyTargets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]')
+    const groupedTargets = new Map<HTMLElement, HTMLElement[]>()
+    storyTargets.forEach(target => {
+      const parent = target.parentElement
+      if (!parent) return
+      const siblings = groupedTargets.get(parent) ?? []
+      siblings.push(target)
+      groupedTargets.set(parent, siblings)
+    })
+    groupedTargets.forEach(siblings => {
+      siblings.forEach((target, index) => {
+        target.style.setProperty('--scroll-reveal-delay', `${index * 70}ms`)
+      })
+    })
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       targets.forEach(target => target.classList.add('is-in'))
-      return
+      return () => document.documentElement.classList.remove('has-scroll-reveal')
     }
 
     const observer = new IntersectionObserver(entries => {
@@ -33,7 +50,10 @@ export default function TemplateMotion() {
     }, { threshold: 0.12 })
 
     targets.forEach(target => observer.observe(target))
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('has-scroll-reveal')
+    }
   }, [])
 
   return null

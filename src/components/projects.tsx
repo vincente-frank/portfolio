@@ -3,28 +3,29 @@ import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const projects = [
   {
     image: '/hero2.webp',
-    title: 'a premium brand with a new identity',
+    titleKey: 'projects.premiumTitle',
     href: 'https://gwamaka.netlify.app/',
   },
   {
     image: '/bedroom.webp',
-    title: 'a new identity for an ambitious brand',
+    titleKey: 'projects.ambitiousTitle',
     href: 'https://decor-decoor.netlify.app/',
   },
   {
     image: '/justice.webp',
-    title: 'a premium brand with a new identity',
+    titleKey: 'projects.premiumTitle',
     href: 'https://fa-advocates.netlify.app/',
   },
   {
     image: '/consultation.webp',
-    title: 'a premium brand with a new identity',
+    titleKey: 'projects.premiumTitle',
     href: 'https://king-james-pharmacy.netlify.app/',
   },
 ]
@@ -32,6 +33,7 @@ const projects = [
 const projectRows = [projects, [...projects].reverse()]
 
 const Projects = () => {
+  const { t } = useTranslation()
   const section = useRef<HTMLElement>(null)
 
   useGSAP(() => {
@@ -65,32 +67,32 @@ const Projects = () => {
       <div className="projects-intro">
         <div className="projects-heading">
           <p className="font-ubuntu font-black pt-12 pb-3 text-[26px] lowercase tracking-widest projects-kicker">
-            [03 / projects]
+            {t('projects.kicker')}
           </p>
           <h2
             className="font-glitch font-thin capitalize tracking-widest projects-title"
             id="projects-heading"
           >
-            We turn ideas into real outcomes
+            {t('projects.heading')}
           </h2>
         </div>
         <div className="projects-copy">
           <p className="tracking-wide projects-description">
-            We combine strategic thinking, refined design and modern technology to create software that look great and deliver measurable value.
+            {t('projects.description')}
           </p>
           <a href="#together" className="inline-block bg-olive-leaf px-2 py-1 rounded-[.3rem] font-thin project-link">
-            start a project
+            {t('projects.startProject')}
           </a>
         </div>
       </div>
 
-      <div className="projects-marquees" aria-label="Featured projects">
+      <div className="projects-marquees"       aria-label={t('projects.featured')}>
         {projectRows.map((row, rowIndex) => (
           <div
             className={`projects-marquee projects-marquee--${rowIndex + 1}`}
             key={`row-${rowIndex + 1}`}
             role="region"
-            aria-label={`Projects row ${rowIndex + 1}`}
+            aria-label={t('projects.row', { number: rowIndex + 1 })}
           >
             <div className="projects-marquee-track">
               {[0, 1].map(copyIndex => (
@@ -106,7 +108,7 @@ const Projects = () => {
                         href={project.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Visit ${project.title}`}
+                        aria-label={t('projects.visit', { title: t(project.titleKey) })}
                         tabIndex={copyIndex === 1 ? -1 : undefined}
                       >
                         <img
@@ -118,7 +120,7 @@ const Projects = () => {
                         />
                         <span className="projects-card-overlay" aria-hidden="true" />
                         <span className="projects-card-content">
-                          <span className="projects-card-title">{project.title}</span>
+                          <span className="projects-card-title">{t(project.titleKey)}</span>
                           <span className="projects-card-action" aria-hidden="true">
                             <ArrowUpRight />
                           </span>

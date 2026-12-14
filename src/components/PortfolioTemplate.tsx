@@ -1,27 +1,29 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type ReactNode } from 'react'
 import { useForm } from '@formspree/react'
-import { MessageCircle } from 'lucide-react'
+import { Languages, MessageCircle } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import Questions from '../utils/questions'
 import TemplateMotion from './TemplateMotion'
 import ProjectsSection from './projects'
 
 const navigation = [
-  { href: '#opening', label: 'home' },
-  { href: '#services', label: 'services' },
-  { href: '#projects', label: 'works' },
-  { href: '#faq', label: 'faq' },
-  { href: '#footer', label: 'get in touch' },
-  { href: '#contact', label: 'start a project' },
+  { href: '#opening', key: 'nav.home' },
+  { href: '#services', key: 'nav.services' },
+  { href: '#projects', key: 'nav.works' },
+  { href: '#faq', key: 'nav.faq' },
+  { href: '#footer', key: 'nav.contact' },
+  { href: '#contact', key: 'nav.startProject' },
 ]
 
 const projects = [
-  { image: '/hero2.webp', title: 'a premium brand with a new identity', href: 'https://gwamaka.netlify.app/', lat: '50deg', lon: '0deg' },
-  { image: '/bedroom.webp', title: 'a new identity for an ambitious brand', href: 'https://decor-decoor.netlify.app/', lat: '18deg', lon: '90deg' },
-  { image: '/justice.webp', title: 'a premium brand with a new identity', href: 'https://fa-advocates.netlify.app/', lat: '-18deg', lon: '180deg' },
-  { image: '/consultation.webp', title: 'a premium brand with a new identity', href: 'https://king-james-pharmacy.netlify.app/', lat: '-50deg', lon: '270deg' },
+  { image: '/hero2.webp', titleKey: 'projects.premiumTitle', href: 'https://gwamaka.netlify.app/', lat: '50deg', lon: '0deg' },
+  { image: '/bedroom.webp', titleKey: 'projects.ambitiousTitle', href: 'https://decor-decoor.netlify.app/', lat: '18deg', lon: '90deg' },
+  { image: '/justice.webp', titleKey: 'projects.premiumTitle', href: 'https://fa-advocates.netlify.app/', lat: '-18deg', lon: '180deg' },
+  { image: '/consultation.webp', titleKey: 'projects.premiumTitle', href: 'https://king-james-pharmacy.netlify.app/', lat: '-50deg', lon: '270deg' },
 ]
 
 function Navigation() {
+  const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
@@ -54,7 +56,16 @@ function Navigation() {
     event.preventDefault()
     event.nativeEvent.stopPropagation()
     close(false)
+    if (window.location.hash !== href) {
+      window.history.pushState(null, '', href)
+    }
     target.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const toggleLanguage = () => {
+    const language = i18n.resolvedLanguage === 'sw' ? 'en' : 'sw'
+    window.localStorage.setItem('site-language', language)
+    void i18n.changeLanguage(language)
   }
 
   return (
@@ -64,9 +75,18 @@ function Navigation() {
       data-8b-section="navigation"
       onFocus={() => setHidden(false)}
     >
-      <a className="nav__logo" href="#opening" aria-label="Vinjo Solutions, back to the top">
+      <a className="nav__logo" href="#opening" aria-label={t('nav.logo')}>
         <span className="nav__mark" aria-hidden="true" />
       </a>
+      <button
+        className="m-icon nav__language"
+        type="button"
+        onClick={toggleLanguage}
+        aria-label={t('nav.switchLanguage')}
+        title={t('nav.switchLanguage')}
+      >
+        <Languages aria-hidden="true" />
+      </button>
       <button
         className="m-btn-3 nav__menu"
         type="button"
@@ -77,7 +97,7 @@ function Navigation() {
           setOpen(true)
         }}
       >
-        <span className="m-btn-3__label">Menu</span>
+        <span className="m-btn-3__label">{t('nav.menu')}</span>
       </button>
       <div
         className="menu"
@@ -90,18 +110,18 @@ function Navigation() {
       >
         <span className="menu__rule" aria-hidden="true" />
         <div className="menu__top">
-          <button className="m-icon menu__close" type="button" aria-label="Close menu" onClick={() => close()}>
+          <button className="m-icon menu__close" type="button" aria-label={t('nav.closeMenu')} onClick={() => close()}>
             <svg className="m-icon__glyph" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 5l14 14M19 5L5 19" />
             </svg>
           </button>
         </div>
-        <nav aria-label="Main">
+        <nav aria-label={t('nav.main')}>
           <ul className="menu__list" data-8b-items=":scope > li">
             {navigation.map(link => (
               <li key={link.href}>
                 <a className="m-link-3" href={link.href} onClick={event => go(event, link.href)}>
-                  {link.label}
+                {t(link.key)}
                 </a>
               </li>
             ))}
@@ -122,28 +142,29 @@ function Navigation() {
 
 // hero function
 function Opening() {
+  const { t } = useTranslation()
+
   return (
     <section id="opening" className="op bg-[url('/hero3.webp')]
     bg-cover bg-center " data-8b-section="opening">
     <span id="hero" className="section-anchor" aria-hidden="true" />
       <div className="op-one">
         <span className="l-rule op-rule" aria-hidden="true" />
-        <p className="m-text-3 op-where l-b"><span>creative developers</span></p>
+        <p className="m-text-3 op-where l-b" data-scroll-reveal><span>{t('opening.kicker')}</span></p>
         <div className="op-head">
           <div className="op-name">
-            <h1 className="m-text-2 op-h1">
-              <span className="ln"><span className="ln__i">new possibilities for</span></span>
-              <span className="ln"><span className="ln__i">ambitious brands</span></span>
+            <h1 className="m-text-2 op-h1" data-scroll-reveal>
+              <span className="ln"><span className="ln__i">{t('opening.headlineFirst')}</span></span>
+              <span className="ln"><span className="ln__i">{t('opening.headlineSecond')}</span></span>
             </h1>
           </div>
-          <p className="op-lead">
-            We create modern software that strengthens your image,
-            attracts clients and turn your business goals into real growth.
+          <p className="op-lead" data-scroll-reveal>
+            {t('opening.description')}
           </p>
           <div className="op-foot">
             <span aria-hidden="true" />
             <div className="op-actions">
-              <a className="m-btn" href="#contact"><span className="m-btn__label">start a project</span></a>
+              <a className="m-btn" href="#contact"><span className="m-btn__label">{t('opening.startProject')}</span></a>
             </div>
           </div>
         </div>
@@ -160,29 +181,31 @@ function Opening() {
               key={project.image}
               style={{ '--opening-li-op-tile-translate-from-2': `${150 + index * 30}px` } as CSSProperties}
             >
-              <img className="m-photo" src={project.image} alt={project.title} />
+              <img className="m-photo" src={project.image}               alt={t(project.titleKey)} />
             </li>
           ))}
         </ul>
         <div className="op-about-copy text-white bg-olive-leaf
-        p-6 ">
+        p-6 " data-scroll-reveal>
           <p className="text-lg text-left op-about-label
-          md:text-3xl font-black md:pb-4 ">[ 01 / about us]</p>
+          md:text-3xl font-black md:pb-4 ">{t('about.label')}</p>
           <p className="op-about-headinga text-3xl tracking-wide
           font-glitch ">
-            We build what <span className="op-about-highlight
-             saturate-200 ">a business runs on,</span> and ship it.
+            {t('about.headlineStart')}<span className="op-about-highlight saturate-200">
+              {t('about.headlineHighlight')}
+            </span>{t('about.headlineEnd')}
           </p>
           <div className="op-about-details">
             <h2 className="text-xl py-3 md:py-0 text-[wheat]
-            saturate-200">we build web3, fintech and ai products</h2>
+            saturate-200">{t('about.products')}</h2>
             <p className="tracking-wide leading-[1.8rem] ">
-              Vinjo is an African based software, product-oriented company that helps mid-sized businesses, organizations, enterprises and startups design, build, and scale mission-critical systems. We combine senoir-led teams, proven delivery frameworks, and AI-augmented development to deliver software faster-without compromising quality, reliability, security and speed.
+              {t('about.description')}
             </p>
             <a className="bg-charcoal-brown px-2 py-1 text-center
             text-khaki-beige w-[70%] rounded md:w-[33%]
-             " href="#contact
-            ">let&apos;s work together!</a>
+             " href="#contact">
+              {t('about.cta')}
+            </a>
           </div>
         </div>
       </div>
@@ -193,31 +216,31 @@ function Opening() {
 
 // services function
 function Services() {
+  const { t } = useTranslation()
 
   const items = [
-    ['custom website development', 'Fast, responsive and conversion-focused websites for modern businesses. Every screen has a clear purpose.'],
-    ['mobile app development', 'Modern and functional design tailored to your brand. We create experiences that feel intiutive and support business goals.'],
-    ['SEO Ranking', 'Modern and functional design tailored to your brand. We create experiences that feel intiutive and support business goals.'],
-    ['support and growth.', 'Ongoing support after launch. We help keep your website, and mobile application current, reliable and ready for the next stage.'],
-    ['brand identity', 'A consistent visual identity that helps your brand stand out and build trust through strategy, type and detail.'],
+    ['services.item1', 'services.description1'],
+    ['services.item2', 'services.description2'],
+    ['services.item3', 'services.description3'],
+    ['services.item4', 'services.description4'],
+    ['services.item5', 'services.description5'],
   ]
 
   return (
     <section id="services" className="sv" data-8b-section="services">
       <h2 className="m-text-2 sv-h">
         <span className="l-a text-lg text-left
-        md:text-3xl font-black md:pb-4 ">[02 / services]</span>
+        md:text-3xl font-black md:pb-4 " data-scroll-reveal>{t('services.label')}</span>
       </h2>
-      <p className="m-text sv-intro l-b ">We provide end-to-end support,
-        from the very first concept to launch and continued growth.</p>
+      <p className="m-text sv-intro l-b" data-scroll-reveal>{t('services.intro')}</p>
       <div className="sv-ledger">
         <span className="l-rule sv-rule" aria-hidden="true" data-8b-motion="rule" data-8b-enter="90%" />
         <ul className="sv-rows" data-8b-items=":scope > li">
           {items.map(([name, description], index) => (
             <li className="l-ledger sv-row" key={name}>
-              <h3 className="m-text-4 sv-name"><span className="sv-number">0{index + 1}.</span> {name}</h3>
+              <h3 className="m-text-4 sv-name" data-scroll-reveal><span className="sv-number">0{index + 1}.</span> {t(name)}</h3>
               <p className="m-text sv-return" data-8b-motion="post" data-post="right" data-8b-enter="90%">
-                {description}
+                {t(description)}
               </p>
               <span className="sv-line" aria-hidden="true" data-8b-motion="rule" data-8b-enter="90%" />
             </li>
@@ -230,18 +253,78 @@ function Services() {
 
 // concept function
 function Concept() {
+  const { t } = useTranslation()
+  const revealRef = useRef<HTMLParagraphElement>(null)
+  const conceptText = t('concept.statement')
+  const revealSegments = conceptText.split(/(\s+)/).flatMap((segment, segmentIndex): ReactNode[] => {
+    if (!segment) return []
+    if (/^\s+$/.test(segment)) return [segment]
+    return Array.from(segment).map((character, characterIndex) => (
+      <span
+        className="pc-reveal-char"
+        data-reveal-char
+        key={`${segmentIndex}-${characterIndex}`}
+      >
+        {character}
+      </span>
+    ))
+  })
+
+  useEffect(() => {
+    const paragraph = revealRef.current
+    if (!paragraph) return
+
+    const characters = Array.from(paragraph.querySelectorAll<HTMLElement>('[data-reveal-char]'))
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+
+    const updateReveal = () => {
+      frame = 0
+      if (reducedMotion.matches) {
+        characters.forEach(character => { character.style.opacity = '1' })
+        return
+      }
+
+      const { top, height } = paragraph.getBoundingClientRect()
+      const start = window.innerHeight * 0.9
+      const end = window.innerHeight * 0.3
+      const progress = Math.min(Math.max((start - top) / (height + start - end), 0), 1)
+      const revealedCount = progress * characters.length
+
+      characters.forEach((character, index) => {
+        const characterProgress = Math.min(Math.max(revealedCount - index, 0), 1)
+        character.style.opacity = String(0.2 + characterProgress * 0.8)
+      })
+    }
+
+    const scheduleReveal = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateReveal)
+    }
+
+    window.addEventListener('scroll', scheduleReveal, { passive: true })
+    window.addEventListener('resize', scheduleReveal)
+    reducedMotion.addEventListener('change', scheduleReveal)
+    scheduleReveal()
+
+    return () => {
+      window.removeEventListener('scroll', scheduleReveal)
+      window.removeEventListener('resize', scheduleReveal)
+      reducedMotion.removeEventListener('change', scheduleReveal)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [conceptText])
+
   return (
     <section id="principle" className="pc"
     data-8b-section="principle">
       <p className=" p-6 font-glitch text-khaki-beige tracking-wide
       text-[2rem] md:text-[4rem] md:pr-[20rem]
-       ">Small, senior-level product team.</p>
+       " data-scroll-reveal>{t('concept.team')}</p>
 
-       <p className='px-6 font-kempt text-[1.6rem] text-right
+       <p ref={revealRef} data-scroll-reveal className='px-6 font-kempt text-[1.6rem] text-right
         md:text-[2rem] md:pl-[28rem] pt-12 '>
-        From concept to launch, we bring product
-        visions to life through comprehensive development
-        strategies and advanced technologies.
+        <span className="sr-only">{conceptText}</span>
+        <span aria-hidden="true">{revealSegments}</span>
         </p>
 
     </section>
@@ -250,26 +333,26 @@ function Concept() {
 
 // frequently asked questions
 function Faq() {
+  const { t } = useTranslation()
+
   return (
     <section id="faq" className="fq" data-8b-section="faq">
       <h2 className="m-text-2 fq-h">
         <span className="l-a capitalize font-glitch tracking-widest
-        text-2xl md:text-[3rem] ">frequently asked questions</span>
+        text-2xl md:text-[3rem] " data-scroll-reveal>{t('faq.heading')}</span>
       </h2>
       <p className="m-text fq-intro l-b
-      ">The key information about our
-        process, collaboration and outcomes before you start
-        a project.</p>
+      " data-scroll-reveal>{t('faq.intro')}</p>
       <div className="fq-list" data-8b-items=":scope > .fq-item">
         {Questions.map(question => (
-          <div className="fq-item" key={question.value}>
+          <div className="fq-item" key={question.value} data-scroll-reveal>
             <span className="fq-line" aria-hidden="true" data-8b-motion="rule" data-8b-enter="90%" />
             <details>
               <summary className="m-text-4 fq-q">
-                <span>{question.trigger}</span>
+                <span>{t(`faq.q${question.value.slice(-1)}`)}</span>
                 <span className="fq-icon" aria-hidden="true" />
               </summary>
-              <p className="m-text fq-a">{question.content}</p>
+              <p className="m-text fq-a">{t(`faq.a${question.value.slice(-1)}`)}</p>
             </details>
           </div>
         ))}
@@ -280,19 +363,19 @@ function Faq() {
 
 // together section
 function Together() {
+  const { t } = useTranslation()
+
   return (
     <section id="together" className="together"
     data-8b-section="together">
-      <div className="together-panel">
-        <p className="m-text-3 l-b">your business deserves more</p>
+      <div className="together-panel" data-scroll-reveal>
+        <p className="m-text-3 l-b">{t('together.kicker')}</p>
         <h2 className="m-text-2 together-title
-        ">Let&apos;s create together</h2>
-        <p className="m-text together-description
-        ">Tell us about your project and let&apos;s 
-        see how we can help your business grow.</p>
+        ">{t('together.heading')}</h2>
+        <p className="m-text together-description">{t('together.description')}</p>
         <div className="together-actions">
           <a className="m-btn" href="#contact"><span
-          className="m-btn__label">get in touch</span></a>
+          className="m-btn__label">{t('together.contact')}</span></a>
         </div>
       </div>
     </section>
@@ -301,6 +384,7 @@ function Together() {
 
 // contacts section
 function Contact() {
+  const { t } = useTranslation()
   const [state, handleSubmit] = useForm('xnpdodar')
   const formRef = useRef<HTMLFormElement>(null)
   const [showSuccess, setShowSuccess] = useState(false)
@@ -324,64 +408,64 @@ function Contact() {
     <section id="contact" className="ct" data-8b-section="contact">
       <span id="contacts" className="contact-anchor" aria-hidden="true" />
       <h2 className="m-text-2 ct-h"><span
-      className="l-a text-lg md:text-3xl ">[ 04 / contacts]</span></h2>
+      className="l-a text-lg md:text-3xl " data-scroll-reveal>{t('contact.heading')}</span></h2>
 
-      <p className="m-text ct-intro pb-6
-      "> Have a project in mind or a question for our team? <br />
-      Send us a message and we will get back to you within a minute.</p>
+      <p className="m-text ct-intro pb-6" data-scroll-reveal>
+        {t('contact.introFirst')}<br />
+        {t('contact.introSecond')}
+      </p>
       <div className="ct-grid">
         <span className="l-rule ct-rule" aria-hidden="true" />
         <div className="ct-lines" data-8b-items=":scope > div">
           <div data-8b-motion="post" data-8b-enter="90%">
-            <p className="m-text-3">Email</p>
+            <p className="m-text-3">{t('contact.email')}</p>
             <a className="m-link"
             href="mailto:vincentfrank5432@gmail.com"
             >vincentfrank5432@gmail.com</a>
           </div>
           <div data-8b-motion="post" data-8b-enter="90%">
-            <p className="m-text-3">Phone</p>
+            <p className="m-text-3">{t('contact.phone')}</p>
             <a className="m-link"
             href="tel:+255766355608">+255 766 355 608</a>
           </div>
         </div>
-        <div className="ct-right">
+        <div className="ct-right" data-scroll-reveal>
           <form ref={formRef} className="ct-form" onSubmit={submit}>
             <label className="m-field">
-              <span className="m-field__label">your name</span>
+              <span className="m-field__label">{t('contact.name')}</span>
               <input className="m-field__input" type="text"
-              placeholder="Frank Vincent" autoComplete="name"
+              placeholder={t('contact.namePlaceholder')} autoComplete="name"
               required name="name" />
             </label>
             <label className="m-field">
-              <span className="m-field__label">phone number</span>
+              <span className="m-field__label">{t('contact.phoneNumber')}</span>
               <input className="m-field__input" type="tel"
-              placeholder="+2557 66 355 608" autoComplete="tel"
+              placeholder={t('contact.phonePlaceholder')} autoComplete="tel"
               required name="phone" />
             </label>
             <label className="m-field ct-wide">
-              <span className="m-field__label">email address</span>
+              <span className="m-field__label">{t('contact.emailAddress')}</span>
               <input className="m-field__input" type="email"
-              placeholder="franknjolowelo@gmail.com"
+              placeholder={t('contact.emailPlaceholder')}
               autoComplete="email" required name="email" />
             </label>
             <label className="m-field ct-wide">
-              <span className="m-field__label"
-              >project specifications</span>
+              <span className="m-field__label">{t('contact.specifications')}</span>
               <textarea className="m-field__input"
               name="message" rows={5} required
-              placeholder="Tell us about the project type, it requirements and aesthetic expectations..." />
+              placeholder={t('contact.specificationsPlaceholder')} />
             </label>
             <div className="ct-send">
               <button className="m-btn" type="submit"
               disabled={state.submitting}>
                 <span className="m-btn__label
-                ">{state.submitting ? 'Sending...' : 'Send message'}
+                ">{state.submitting ? t('contact.sending') : t('contact.send')}
                 </span>
               </button>
               {showSuccess && <p className="m-text-3 ct-thanks"
-              role="status">Message sent successfully, we&apos;ll call you shortly.</p>}
+              role="status">{t('contact.success')}</p>}
               {state.errors && <p className="m-text-3"
-              role="alert">Something went wrong. Please try again.</p>}
+              role="alert">{t('contact.error')}</p>}
             </div>
           </form>
         </div>
@@ -391,11 +475,12 @@ function Contact() {
 }
 
 function Footer() {
+  const { t } = useTranslation()
   const links = [
-    ['home', '#opening'],
-    ['about us', '#about'],
-    ['our works', '#projects'],
-    ['FAQ', '#faq'],
+    ['footer.home', '#opening'],
+    ['footer.about', '#about'],
+    ['footer.works', '#projects'],
+    ['footer.faq', '#faq'],
   ]
   const socials = [
     ['whatsapp', 'https://wa.link/5vlyxo'],
@@ -407,20 +492,20 @@ function Footer() {
   return (
     <footer id="footer" className="ft" data-8b-section="footer">
       <div className="ft-inner">
-        <div className="ft-top">
+        <div className="ft-top" data-scroll-reveal>
           <div className="ft-brand">
-            <p className="m-text-3 ft-tag">Experienced software developers</p>
+            <p className="m-text-3 ft-tag">{t('footer.tag')}</p>
             <a className="m-link" href="mailto:vincentfrank5432@gmail.com">vincentfrank5432@gmail.com</a>
             <a className="m-link" href="tel:+255766355608">+255 766 355 608</a>
           </div>
-          <nav aria-label="Sections">
-            <p className="m-text-3 ft-nav-label">sections</p>
+          <nav aria-label={t('footer.sections')}>
+            <p className="m-text-3 ft-nav-label">{t('footer.sections')}</p>
             <ul className="ft-links m-text" data-8b-items=":scope > li">
-              {links.map(([label, href]) => <li key={href}><a className="m-link" href={href}>{label}</a></li>)}
+              {links.map(([key, href]) => <li key={href}><a className="m-link" href={href}>{t(key)}</a></li>)}
             </ul>
           </nav>
-          <nav aria-label="Help">
-            <p className="m-text-3 ft-nav-label">help</p>
+          <nav aria-label={t('footer.help')}>
+            <p className="m-text-3 ft-nav-label">{t('footer.help')}</p>
             <ul className="ft-links ft-social m-text" data-8b-items=":scope > li">
               {socials.map(([label, href]) => (
                 <li key={href}><a className="m-link" href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
@@ -428,12 +513,12 @@ function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="m-text-2 ft-word" style={{ '--len': '13' } as CSSProperties}>
+        <p className="m-text-2 ft-word" data-scroll-reveal style={{ '--len': '13' } as CSSProperties}>
           <span className="ft-a">vinjo</span><span className="ft-b">solutions</span>
         </p>
-        <div className="ft-bottom m-text-3">
-          <span>© 2026 all rights reserved</span>
-          <a className="m-link" href="#opening">home</a>
+        <div className="ft-bottom m-text-3" data-scroll-reveal>
+          <span>{t('footer.copyright')}</span>
+          <a className="m-link" href="#opening">{t('footer.home')}</a>
         </div>
       </div>
       <div className="ghost m-text-2" aria-hidden="true"><span>vinjo</span><span>solutions</span></div>
@@ -442,6 +527,8 @@ function Footer() {
 }
 
 function PortfolioTemplate() {
+  const { t } = useTranslation()
+
   return (
     <>
       <Navigation />
@@ -455,7 +542,7 @@ function PortfolioTemplate() {
         <Contact />
       </main>
       <Footer />
-      <a className="whatsapp-button" href="https://wa.link/5vlyxo" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+      <a className="whatsapp-button" href="https://wa.link/5vlyxo" target="_blank" rel="noopener noreferrer" aria-label={t('nav.whatsapp')}>
         <MessageCircle aria-hidden="true" />
       </a>
       <TemplateMotion />
