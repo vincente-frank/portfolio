@@ -9,13 +9,13 @@ gsap.registerPlugin(ScrollTrigger)
 const Together = () => {
 
     function togetherAnimation ():gsap.core.Timeline {
-        let togetherSection = document.querySelector(".together")
-        let business = document.querySelector(".business")
-        let title = document.querySelector(".together-title")
-        let description = document.querySelector(".together-description")
-        let inTouch = document.querySelector(".together-intouch")
-        let explore = document.querySelector(".together-explore")
-        let duration = 0.7
+        const togetherSection = document.querySelector(".together")
+        const business = document.querySelector(".business")
+        const title = document.querySelector(".together-title")
+        const description = document.querySelector(".together-description")
+        const inTouch = document.querySelector(".together-intouch")
+        const explore = document.querySelector(".together-explore")
+        const duration = 0.7
         gsap.defaults({duration: duration})
         const togetherTimeline = gsap.timeline()
         .from(business, {opacity: 0, scale:0.3, y:80, ease:"back", duration:1})

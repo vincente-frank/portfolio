@@ -15,7 +15,7 @@ const Footer = () => {
         {/* footer section */}
         <section id="footer"
         className="p-6 h-auto text-dusty-grey font-ubuntu
-        bg-black ">
+        bg-charcoal-brown ">
             {/* upper div */}
             <div className="grid grid-cols-1 md:grid-cols-3 pt-12
             md:gap-x-56 ">

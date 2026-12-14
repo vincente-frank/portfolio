@@ -1,0 +1,9 @@
+/* section:principle: from the HTML version's <style data-8b-part="section:principle"> block */
+@layer template.sections {
+#principle { position: relative; padding: clamp(110px, 20vh, 220px) var(--space-1) clamp(110px, 20vh, 220px) 0; overflow-x: clip; }
+#principle .pc-cap { margin-bottom: 28px; color: var(--color-4); }
+#principle .pc-q { font-size: clamp(38px, 8.6vw, 156px); line-height: 0.9; }
+#principle .pc-l { white-space: nowrap; }
+#principle .pc-in { padding-left: 1.2em; }
+#principle .pc-dot { display: inline-block; color: var(--color-6); }
+}

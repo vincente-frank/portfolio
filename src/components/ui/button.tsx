@@ -54,4 +54,6 @@ function Button({
   )
 }
 
+// The variant helper is intentionally exported alongside the component for reuse.
+// eslint-disable-next-line react-refresh/only-export-components
 export { Button, buttonVariants }

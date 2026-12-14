@@ -6,8 +6,6 @@
      <link rel="icon" type="image/png" sizes="96x96" href="/vinjo-favicon.png">
      <link rel="apple-touch-icon" sizes="180x180" href="/vinjo-favicon-apple.png">
     <!-- <link rel="icon" type="image/svg+xml" href="/vinjo-logo.svg" /> -->
-    <!-- preloading the background image -->
-     <link rel="preload" as="image" href="/hero.webp">
      <!-- canonical link -->
       <link rel="canonical" href="https://vinjosolutions.com" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -60,6 +58,13 @@
         "https://linkedin.com",
         "https://github.com"
       ]
+    }
+  </script>
+
+  <script>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        CSS.supports('animation-timeline: view()')) {
+      document.documentElement.setAttribute('data-8b-live', '');
     }
   </script>
 

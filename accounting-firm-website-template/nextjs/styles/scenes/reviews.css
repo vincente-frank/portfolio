@@ -1,0 +1,6 @@
+/* scene:reviews: from the HTML version's <style data-8b-part="scene:reviews"> block */
+@layer template.scenes {
+[data-8b-live] #reviews .rv-stack { view-timeline: --reviews-stack block; view-timeline-inset: 0; }
+[data-8b-live] #reviews .rv-stack > li:not(:last-child) { animation-name: reviews-step-back; animation-timeline: --reviews-stack; animation-range: cover var(--reviews-at, 0px) cover calc(var(--reviews-at, 0px) + 100vh - var(--reviews-top, 0px)); animation-timing-function: linear; animation-fill-mode: both; transform: none; transform-origin: 50% 0%; }
+@keyframes reviews-step-back { 0% { scale: 1; } 100% { scale: 0.92; } }
+}

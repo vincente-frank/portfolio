@@ -1,0 +1,25 @@
+/* section:prices: from the HTML version's <style data-8b-part="section:prices"> block */
+@layer template.sections {
+#prices { position: relative; overflow-x: clip; padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+#prices .pr-h { margin-bottom: clamp(48px, 9vh, 96px); }
+#prices .pr-cols { color: var(--color-4); padding-bottom: 12px; }
+#prices .pr-cols span:nth-child(3) { padding-left: var(--space-4); }
+#prices .pr-cols span:nth-child(4) { text-align: right; }
+#prices .pr-plan { position: relative; padding-top: 20px; padding-bottom: 34px; }
+#prices .pr-rule { position: absolute; top: 0; left: var(--space-1); right: var(--space-1); height: 1px; background: var(--color-2); transform-origin: 0 50%; }
+#prices .pr-for { padding-right: 20px; color: var(--color-4); }
+#prices .pr-items { padding-left: var(--space-4); padding-right: 24px; }
+#prices .pr-items li { padding: 3px 0 4px; border-bottom: 1px solid var(--color-8); }
+#prices .pr-fee { text-align: right; }
+#prices .pr-fee .m-text-3 { display: block; margin-top: 4px; color: var(--color-4); }
+#prices .pr-note { margin-top: 36px; max-width: 52ch; }
+@media (max-width: 700px) {
+  #prices .pr-cols { display: none; }
+  #prices .l-ledger { grid-template-columns: minmax(0, 1fr) auto; row-gap: 10px; padding-left: var(--space-1); }
+  #prices .l-ledger > :first-child { padding-left: 0; }
+  #prices .pr-for { grid-column: 1 / -1; grid-row: 2; }
+  #prices .pr-items { grid-column: 1 / -1; padding: 0; }
+  #prices .pr-fee { grid-column: 2; grid-row: 1; }
+  #prices .pr-note { margin-left: var(--space-1); margin-right: var(--space-1); }
+}
+}

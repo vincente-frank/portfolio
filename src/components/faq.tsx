@@ -14,11 +14,11 @@ const FAQ = () => {
     
 
     function faqAnimation ():gsap.core.Timeline {
-        let faqSection = document.querySelector(".faq")
-        let title = document.querySelector(".faq-title")
-        let description = document.querySelector(".faq-description")
-        let faqContainer = document.querySelector(".faq-container")
-        let duration = 0.7
+        const faqSection = document.querySelector(".faq")
+        const title = document.querySelector(".faq-title")
+        const description = document.querySelector(".faq-description")
+        const faqContainer = document.querySelector(".faq-container")
+        const duration = 0.7
         gsap.defaults({duration:duration})
         const faqTimeline = gsap.timeline()
         .from(title, {opacity:0, y:80, ease:"back"})
@@ -67,7 +67,7 @@ const FAQ = () => {
                                 <AccordionTrigger className="flex-row-reverse
                                 items-center justify-end gap-3 py-3 hover:no-underline
                                 *:data-[slot=accordion-trigger-icon]:hidden">
-                                    <span className="text-white font-medium md:text-[1.6rem]
+                                    <span className="text-dusty-grey font-medium md:text-[1.6rem]
                                     "> {question.trigger} </span>
                                     <ChevronRightIcon className="text-muted-foreground
                                     size-4 shrink-0 transition-transform duration-200

@@ -18,25 +18,28 @@ const Contacts = () => {
     useEffect( ()=> {
       if (state.succeeded) {
         formRef.current?.reset();
-        setShowSuccess(true);
 
-        const timer = setTimeout(() => {
+        const showTimer = setTimeout(() => setShowSuccess(true), 0);
+        const hideTimer = setTimeout(() => {
             setShowSuccess(false);
         }, 3000);
 
-        return () => clearTimeout(timer);
+        return () => {
+          clearTimeout(showTimer);
+          clearTimeout(hideTimer);
+        };
 
       }
     }, [state.succeeded]);
 
 
     function contactAnimation ():gsap.core.Timeline {
-        let constactSection = document.querySelector(".contact")
-        let title = document.querySelector(".contact-title")
-        let description = document.querySelector(".contact-description")
-        let contactImage = document.querySelector(".image-div")
-        let contactForm = document.querySelector(".contact-form")
-        let duration = 0.7
+        const constactSection = document.querySelector(".contact")
+        const title = document.querySelector(".contact-title")
+        const description = document.querySelector(".contact-description")
+        const contactImage = document.querySelector(".image-div")
+        const contactForm = document.querySelector(".contact-form")
+        const duration = 0.7
         gsap.defaults({duration: duration})
         const matchmedia = gsap.matchMedia()
         const contactTimeline = gsap.timeline()
@@ -199,7 +202,7 @@ const Contacts = () => {
 
             {/* send button */}
             <button type="submit" disabled={state.submitting}
-            className='mt-4 bg-white text-black px-2 py-1 mb-6
+            className='mt-4 bg-dusty-grey text-charcoal-brown px-2 py-1 mb-6
             rounded-[.5rem] font-black font-mono capitalize cursor-pointer '
             > {state.submitting?"Sending...":"Send message"} </button>
             </form>

@@ -7,13 +7,13 @@ import { useGSAP } from "@gsap/react"
 const Hero = () => {
 
   function heroAnimation ():gsap.core.Timeline {
-    let hero = document.querySelector(".hero")
-    let creative = document.querySelector(".creative")
-    let possibilities = document.querySelector(".new")
-    let brands = document.querySelector(".brands")
-    let description = document.querySelector(".description")
-    let project = document.querySelector(".project")
-    let duration = 0.7
+    const hero = document.querySelector(".hero")
+    const creative = document.querySelector(".creative")
+    const possibilities = document.querySelector(".new")
+    const brands = document.querySelector(".brands")
+    const description = document.querySelector(".description")
+    const project = document.querySelector(".project")
+    const duration = 0.7
 
     const tl = gsap.timeline()
     .set(hero, {autoAlpha: 1})
@@ -42,7 +42,7 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-t 
         from-charcoal-brown to-transparent ">
         {/* the content div  */}
-        <div className="relative font-charon p-6 text-white
+        <div className="relative font-charon p-6 text-dusty-grey
         text-left ">
           {/* navigation component */}
           <Navigation/>

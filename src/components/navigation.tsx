@@ -10,8 +10,8 @@ const Navigation = () => {
     const [menu, setMenu] = useState<boolean>(false)
 
     function navAnimation ():gsap.core.Timeline {
-        let nav = document.querySelectorAll(".nav")
-        let duration = 0.7
+        const nav = document.querySelectorAll(".nav")
+        const duration = 0.7
         const timeline = gsap.timeline()
         .from(nav, {y:-80, duration:duration, ease:"none"})
         return timeline;
@@ -30,7 +30,7 @@ const Navigation = () => {
             {/* logo div */}
             <div>
                 <h1 className="font-glitch tracking-widest
-                text-lg text-white ">
+                text-lg text-dusty-grey ">
                     <span className="text-[1.4rem]">v</span>
                     <span>injo.</span>
                 </h1>
@@ -86,7 +86,7 @@ const Navigation = () => {
             {/* logo div */}
             <div>
                 <h1 className="font-glitch tracking-widest
-                text-lg text-white ">
+                text-lg text-dusty-grey ">
                     <span className="text-[1.4rem]">v</span>
                     <span>injo.</span>
                 </h1>

@@ -1,0 +1,15 @@
+/* section:team: from the HTML version's <style data-8b-part="section:team"> block */
+@layer template.sections {
+#team { position: relative; padding: clamp(110px, 18vh, 200px) 0 clamp(90px, 14vh, 160px); }
+#team .tm-h { margin-bottom: clamp(48px, 9vh, 96px); }
+#team .tm-row { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); margin: 0 var(--space-1) 0 var(--space-2); }
+#team .tm-card { display: grid; align-content: start; gap: 8px; background: var(--color-1); }
+#team .tm-photo { aspect-ratio: 3 / 4; overflow: hidden; margin-bottom: 8px; }
+#team .tm-role { color: var(--color-4); }
+#team .tm-card .m-text { max-width: 32ch; }
+@media (max-width: 700px) {
+  #team .tm-row { grid-template-columns: 1fr 1fr; row-gap: 32px; margin-left: var(--space-1); }
+  #team .tm-photo { aspect-ratio: 4 / 5; }
+  #team .tm-card .m-text { font-size: 14px; line-height: 1.38; }
+}
+}

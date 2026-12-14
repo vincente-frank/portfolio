@@ -11,7 +11,7 @@ const Concept = () => {
     const descriptionRef = useRef<HTMLParagraphElement | null>(null)
 
     function conceptAnimation() {
-        let title = document.querySelector(".concept-title")
+        const title = document.querySelector(".concept-title")
         const concept = conceptRef.current || document.querySelector<HTMLElement>(".concept")
         const description = descriptionRef.current || document.querySelector<HTMLParagraphElement>(".concept-description")
 

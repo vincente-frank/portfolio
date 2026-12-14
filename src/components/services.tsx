@@ -9,10 +9,10 @@ gsap.registerPlugin(ScrollTrigger)
 const Services = () => {
 
     function servicesAnimation ():gsap.core.Timeline {
-        let serviceSection = document.querySelector(".services")
-        let title = document.querySelector(".services-title")
-        let description = document.querySelector(".services-description")
-        let duration = 0.7
+        const serviceSection = document.querySelector(".services")
+        const title = document.querySelector(".services-title")
+        const description = document.querySelector(".services-description")
+        const duration = 0.7
         gsap.defaults({duration:duration})
         const matchmedia = gsap.matchMedia()
         const serviceTimeline = gsap.timeline()

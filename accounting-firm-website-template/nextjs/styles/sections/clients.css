@@ -1,0 +1,25 @@
+/* section:clients: from the HTML version's <style data-8b-part="section:clients"> block */
+@layer template.sections {
+#clients { position: relative; height: 340vh; }
+#clients .cl-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1500px; }
+#clients .cl-title { position: absolute; left: 0; right: 0; top: 50%; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--space-1); transform: translateY(-50%); font-size: clamp(34px, 5vw, 88px); white-space: nowrap; pointer-events: none; }
+#clients .cl-half { display: inline-block; }
+#clients .cl-globe { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; --cl-r: clamp(150px, 19vw, 300px); --cl-w: clamp(70px, 9.6vw, 150px); --cl-h: calc(var(--cl-w) * 0.76); }
+#clients .cl-card { position: absolute; left: calc(var(--cl-w) / -2); top: calc(var(--cl-h) / -2); width: var(--cl-w); height: var(--cl-h); transform-style: preserve-3d; transform: rotateY(var(--lon)) rotateX(var(--lat)) translateZ(var(--cl-r)); }
+#clients .cl-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; }
+#clients .cl-face:has(img) { padding: 0; }
+#clients .cl-card::after { content: ""; position: absolute; inset: 0; background: var(--color-1); box-shadow: var(--shadow-3); transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; }
+#clients .cl-trade { color: var(--color-4); font-weight: 500; }
+#clients .cl-note { position: absolute; left: calc(var(--space-3) + var(--space-4)); bottom: clamp(64px, 12vh, 120px); }
+@media (max-width: 700px) {
+  #clients { height: 300vh; }
+  #clients .cl-title { top: 0; bottom: 0; transform: none; display: block; padding: 0; }
+  #clients .cl-half { position: absolute; }
+  #clients .cl-half--a { left: var(--space-1); top: 88px; }
+  #clients .cl-half--b { right: var(--space-1); bottom: 118px; }
+  #clients .cl-globe { --cl-r: 118px; --cl-w: 62px; }
+  #clients .cl-face { padding: 5px; }
+  #clients .cl-face .m-text-3 { font-size: 8px; }
+  #clients .cl-note { left: var(--space-1); bottom: 84px; }
+}
+}

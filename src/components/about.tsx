@@ -9,14 +9,14 @@ gsap.registerPlugin(ScrollTrigger)
 const About = () => {
 
     function aboutAnimation ():gsap.core.Timeline {
-        let aboutContainer = document.querySelector(".about")
-        let aboutMe = document.querySelector(".about-me")
-        let Lorem = document.querySelector(".about-lorem")
-        let aboutImage = document.querySelector(".about-image")
-        let aboutHi = document.querySelector(".about-hi")
-        let description = document.querySelector(".about-description")
-        let link = document.querySelector(".about-link")
-        let duration = 0.7
+        const aboutContainer = document.querySelector(".about")
+        const aboutMe = document.querySelector(".about-me")
+        const Lorem = document.querySelector(".about-lorem")
+        const aboutImage = document.querySelector(".about-image")
+        const aboutHi = document.querySelector(".about-hi")
+        const description = document.querySelector(".about-description")
+        const link = document.querySelector(".about-link")
+        const duration = 0.7
         const matchmedia = gsap.matchMedia()
         const aboutTImeline = gsap.timeline()
 
