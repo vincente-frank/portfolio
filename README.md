@@ -2,6 +2,12 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Production build and SEO
+
+`npm run build` type-checks the app and statically renders the single-page homepage into `dist/`. Deploy the contents of `dist/`; the crawler-facing `robots.txt` and `sitemap.xml` are copied from `public/`. Keep section anchors out of the sitemap because they are not separate pages.
+
+The canonical host is `https://vinjosolutions.com/`. Configure HTTPS and hostname redirects in the hosting or DNS provider; this repository does not contain deployment-specific redirect rules.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

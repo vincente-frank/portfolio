@@ -20,9 +20,9 @@ const resources = {
       },
       opening: {
         kicker: 'creative developers',
-        headlineFirst: 'new possibilities for',
+        headlineFirst: 'software development for',
         headlineSecond: 'ambitious brands',
-        description: 'We create modern software that strengthens your image, attracts clients and turn your business goals into real growth.',
+        description: 'We create modern software that strengthens your brand, attracts clients and turns your business goals into real growth.',
         startProject: 'start a project',
       },
       about: {
@@ -31,7 +31,7 @@ const resources = {
         headlineHighlight: 'a business runs on,',
         headlineEnd: ' and ship it.',
         products: 'we build web3, fintech and ai products',
-        description: 'Vinjo is an African based software, product-oriented company that helps mid-sized businesses, organizations, enterprises and startups design, build, and scale mission-critical systems. We combine senoir-led teams, proven delivery frameworks, and AI-augmented development to deliver software faster-without compromising quality, reliability, security and speed.',
+        description: 'Vinjo is an African-based, product-oriented software company that helps mid-sized businesses, organizations, enterprises and startups design, build and scale mission-critical systems. We combine senior-led teams, proven delivery frameworks and AI-augmented development to deliver software faster without compromising quality, reliability or security.',
         cta: "let's work together!",
       },
       services: {
@@ -40,9 +40,9 @@ const resources = {
         item1: 'custom website development',
         description1: 'Fast, responsive and conversion-focused websites for modern businesses. Every screen has a clear purpose.',
         item2: 'mobile app development',
-        description2: 'Modern and functional design tailored to your brand. We create experiences that feel intiutive and support business goals.',
+        description2: 'Responsive mobile apps with intuitive experiences tailored to your brand and business goals.',
         item3: 'SEO ranking',
-        description3: 'Modern and functional design tailored to your brand. We create experiences that feel intiutive and support business goals.',
+        description3: 'On-page and technical SEO improvements that help your website become easier to discover in search.',
         item4: 'support and growth',
         description4: 'Ongoing support after launch. We help keep your website, and mobile application current, reliable and ready for the next stage.',
         item5: 'brand identity',
@@ -136,7 +136,7 @@ const resources = {
       },
       opening: {
         kicker: 'watengenezaji wabunifu',
-        headlineFirst: 'fursa mpya kwa',
+        headlineFirst: 'utengenezaji wa programu kwa',
         headlineSecond: 'chapa zenye maono',
         description: 'Tunatengeneza programu za kisasa zinazoimarisha taswira yako, kuvutia wateja na kubadili malengo ya biashara yako kuwa ukuaji halisi.',
         startProject: 'anzisha mradi',
@@ -236,13 +236,9 @@ const resources = {
   },
 } as const
 
-const savedLanguage = typeof window === 'undefined'
-  ? null
-  : window.localStorage.getItem('site-language')
-
 void i18n.use(initReactI18next).init({
   resources,
-  lng: savedLanguage === 'sw' ? 'sw' : 'en',
+  lng: 'en',
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
   initAsync: false,

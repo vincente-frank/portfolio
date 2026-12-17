@@ -181,14 +181,14 @@ function Opening() {
               key={project.image}
               style={{ '--opening-li-op-tile-translate-from-2': `${150 + index * 30}px` } as CSSProperties}
             >
-              <img className="m-photo" src={project.image}               alt={t(project.titleKey)} />
+              <img className="m-photo" src={project.image} alt="" loading="lazy" decoding="async" />
             </li>
           ))}
         </ul>
         <div className="op-about-copy text-white bg-olive-leaf
         p-6 " data-scroll-reveal>
-          <p className="text-lg text-left op-about-label
-          md:text-3xl font-black md:pb-4 ">{t('about.label')}</p>
+          <h2 className="text-lg text-left op-about-label
+          md:text-3xl font-black md:pb-4 ">{t('about.label')}</h2>
           <p className="op-about-headinga text-3xl tracking-wide
           font-glitch ">
             {t('about.headlineStart')}<span className="op-about-highlight saturate-200">
@@ -196,8 +196,8 @@ function Opening() {
             </span>{t('about.headlineEnd')}
           </p>
           <div className="op-about-details">
-            <h2 className="text-xl py-3 md:py-0 text-[wheat]
-            saturate-200">{t('about.products')}</h2>
+            <h3 className="text-xl py-3 md:py-0 text-[wheat]
+            saturate-200">{t('about.products')}</h3>
             <p className="tracking-wide leading-[1.8rem] ">
               {t('about.description')}
             </p>
@@ -317,9 +317,9 @@ function Concept() {
   return (
     <section id="principle" className="pc"
     data-8b-section="principle">
-      <p className=" p-6 font-glitch text-khaki-beige tracking-wide
+      <h2 className=" p-6 font-glitch text-khaki-beige tracking-wide
       text-[2rem] md:text-[4rem] md:pr-[20rem]
-       " data-scroll-reveal>{t('concept.team')}</p>
+      " data-scroll-reveal>{t('concept.team')}</h2>
 
        <p ref={revealRef} data-scroll-reveal className='px-6 font-kempt text-[1.6rem] text-right
         md:text-[2rem] md:pl-[28rem] pt-12 '>
