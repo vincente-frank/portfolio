@@ -31,7 +31,7 @@ const resources = {
         headlineHighlight: 'a business runs on,',
         headlineEnd: ' and ship it.',
         products: 'we build web3, fintech and ai products',
-        description: 'Vinjo is an African-based, product-oriented software company that helps mid-sized businesses, organizations, enterprises and startups design, build and scale mission-critical systems. We combine senior-led teams, proven delivery frameworks and AI-augmented development to deliver software faster without compromising quality, reliability or security.',
+        description: 'Vinjo is a product-oriented software company that helps mid-sized businesses, organizations, enterprises and startups design, build and scale mission-critical systems. We combine senior-led teams, proven delivery frameworks and AI-augmented development to deliver software faster without compromising quality, reliability or security.',
         cta: "let's work together!",
       },
       services: {
@@ -147,7 +147,7 @@ const resources = {
         headlineHighlight: 'mifumo muhimu kwa biashara,',
         headlineEnd: ' na kuifikisha sokoni.',
         products: 'tunatengeneza bidhaa za web3, fintech na akili bandia',
-        description: 'Vinjo ni kampuni ya programu inayolenga bidhaa, iliyoko Afrika. Tunasaidia biashara za ukubwa wa kati, mashirika, taasisi na kampuni changa kubuni, kujenga na kukuza mifumo muhimu kwa shughuli zao. Tunatumia timu zinazoongozwa na wataalamu wenye uzoefu, mbinu zilizothibitishwa na maendeleo yanayosaidiwa na AI ili kutoa programu kwa haraka bila kuathiri ubora, uaminifu, usalama au kasi.',
+        description: 'Vinjo ni kampuni ya programu inayolenga bidhaa. Tunasaidia biashara za ukubwa wa kati, mashirika, taasisi na kampuni changa kubuni, kujenga na kukuza mifumo muhimu kwa shughuli zao. Tunatumia timu zinazoongozwa na wataalamu wenye uzoefu, mbinu zilizothibitishwa na maendeleo yanayosaidiwa na AI ili kutoa programu kwa haraka bila kuathiri ubora, uaminifu, usalama au kasi.',
         cta: 'tufanye kazi pamoja!',
       },
       services: {
