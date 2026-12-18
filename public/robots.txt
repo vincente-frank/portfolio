@@ -4,3 +4,4 @@ Allow: /
 
 Sitemap: https://vinjosolutions.com/sitemap.xml
 
+inde
