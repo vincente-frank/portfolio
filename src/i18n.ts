@@ -20,9 +20,9 @@ const resources = {
       },
       opening: {
         kicker: 'creative developers',
-        headlineFirst: 'software development for',
+        headlineFirst: 'Vinjo Solutions for',
         headlineSecond: 'ambitious brands',
-        description: 'We create modern software that strengthens your brand, attracts clients and turns your business goals into real growth.',
+        description: 'Vinjo Solutions is an African-based software development company specializing in custom website development, mobile applications, fintech solutions, brand identity and digital transformation.',
         startProject: 'start a project',
       },
       about: {
@@ -136,9 +136,9 @@ const resources = {
       },
       opening: {
         kicker: 'watengenezaji wabunifu',
-        headlineFirst: 'utengenezaji wa programu kwa',
+        headlineFirst: 'Vinjo Solutions kwa',
         headlineSecond: 'chapa zenye maono',
-        description: 'Tunatengeneza programu za kisasa zinazoimarisha taswira yako, kuvutia wateja na kubadili malengo ya biashara yako kuwa ukuaji halisi.',
+        description: 'Vinjo Solutions ni kampuni ya teknolojia ya programu inayopatikana Africa, inayojikita katika utengenezaji wa tovuti maalum, programu za simu, suluhisho za teknolojia za kifedha, utambulisho wa chapa, na mageuzi ya kidijitali.',
         startProject: 'anzisha mradi',
       },
       about: {

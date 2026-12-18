@@ -5,8 +5,8 @@ import { MailIcon, PhoneCallIcon } from "lucide-react"
 const Footer = () => {
 
     const wasapURL = "https://wa.link/5vlyxo"
-    const tiktokURL = "https://www.tiktok.com/@vincente_frank"
-    const instagramURL = "https://www.instagram.com/vincente_frank/"
+    const tiktokURL = "https://www.tiktok.com/@vinjo_solutions"
+    const instagramURL = "https://www.instagram.com/vinjosolutions/"
     const githubURL = "https://github.com/vincente-frank/"
 
   return (

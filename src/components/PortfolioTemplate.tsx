@@ -484,8 +484,8 @@ function Footer() {
   ]
   const socials = [
     ['whatsapp', 'https://wa.link/5vlyxo'],
-    ['instagram', 'https://www.instagram.com/vincente_frank/'],
-    ['tiktok', 'https://www.tiktok.com/@vincente_frank'],
+    ['instagram', 'https://www.instagram.com/vinjosolutions/'],
+    ['tiktok', 'https://www.tiktok.com/@vinjo_solutions'],
     ['github', 'https://github.com/vincente-frank/'],
   ]
 
