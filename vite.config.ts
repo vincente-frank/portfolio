@@ -15,6 +15,13 @@ export default defineConfig({
   },
   ssgOptions: {
     dirStyle: 'nested',
+    onBeforePageRender(route, indexHTML) {
+      if (route === '/') return indexHTML
+      return indexHTML.replace(
+        '<link rel="canonical" href="https://vinjosolutions.com/" />',
+        '',
+      )
+    },
   },
   resolve: {
     alias: {
