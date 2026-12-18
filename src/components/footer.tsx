@@ -1,100 +1,61 @@
-import { MailIcon, PhoneCallIcon } from "lucide-react"
+import { type CSSProperties } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
-
-
-const Footer = () => {
-
-    const wasapURL = "https://wa.link/5vlyxo"
-    const tiktokURL = "https://www.tiktok.com/@vinjo_solutions"
-    const instagramURL = "https://www.instagram.com/vinjosolutions/"
-    const githubURL = "https://github.com/vincente-frank/"
+function Footer() {
+  const { t } = useTranslation()
+  const links = [
+    ['footer.home', '/'],
+    ['footer.about', '/about'],
+    ['footer.works', '/works'],
+    ['footer.faq', '/faq'],
+  ]
+  const socials = [
+    ['whatsapp', 'https://wa.link/5vlyxo'],
+    ['instagram', 'https://www.instagram.com/vinjosolutions/'],
+    ['tiktok', 'https://www.tiktok.com/@vinjo_solutions'],
+    ['github', 'https://github.com/vincente-frank/'],
+  ]
 
   return (
-
-    <div>
-        {/* footer section */}
-        <section id="footer"
-        className="p-6 h-auto text-dusty-grey font-ubuntu
-        bg-charcoal-brown ">
-            {/* upper div */}
-            <div className="grid grid-cols-1 md:grid-cols-3 pt-12
-            md:gap-x-56 ">
-                {/* logo div */}
-                <div>
-                    <h1 className="font-black capitalize font-nunito
-                    tracking-widest text-dusty-olive text-[24px]
-                    md:text-[50px] ">
-                    <span>vinjo</span>
-                    <span>&nbsp;solutions</span>
-                </h1>
-                <p className="py-2 tracking-wide md:text-[26px]
-                ">Experienced software developers</p>
-                {/* email */}
-                <div className="flex items-center py-2 gap-x-2 ">
-                    <MailIcon/>
-                    <a href="mailto:vincentfrank5432@gmail.com"
-                    className="md:text-[18px] animate-pulse ">
-                        vincentfrank5432@gmail.com
-                    </a>
-                </div>
-                {/* phone */}
-                <div className="flex items-center py-2 gap-x-2 ">
-                    <PhoneCallIcon/>
-                    <a href="tel:+255766355608"
-                    className="md:text-[18px] animate-pulse ">
-                        +255 766 355 608
-                    </a>
-                </div>
-
-                </div>
-                {/* sections div */}
-                <div className="py-4 md:pt-[5rem] md:pl-[2rem] ">
-                    <h2 className="font-ubuntu font-thin text-[18px] py-3
-                    capitalize tracking-widest md:text-[24px]
-                     ">sections</h2>
-                    <nav className="grid grid-cols-1 items-start justify-start
-                    gap-y-1 text-khaki-beige lowercase tracking-widest ">
-                        <a href="#hero"
-                        className="capitalize md:text-[20px] py-1 ">home</a>
-                        <a href="#about"
-                        className="capitalize md:text-[20px] py-1 ">about us</a>
-                        <a href="#projects"
-                        className="capitalize md:text-[20px] py-1 ">our works</a>
-                        <a href="#faq"
-                        className="uppercase md:text-[20px] py-1 ">FAQ</a>
-                    </nav>
-                </div>
-                {/* chanels div */}
-                <div className="py-4 md:pt-[5rem] md:pl-[2rem] ">
-                    <h2 className="font-ubuntu font-thin text-[18px] py-3
-                    capitalize tracking-widest md:text-[24px]
-                     ">help</h2>
-                    <nav className="grid grid-cols-1 items-start justify-start
-                    gap-y-1 text-khaki-beige lowercase tracking-widest ">
-                        <a href={wasapURL} target="_blank" rel="noopener noreferer"
-                        className="capitalize md:text-[20px] py-1 ">whatsapp</a>
-                        <a href={instagramURL} target="_blank"
-                        rel="noopener noreferer"
-                        className="capitalize md:text-[20px] py-1 ">instagram</a>
-                        <a href={tiktokURL} target="_blank" rel="noopener noreferer"
-                        className="capitalize md:text-[20px] py-1 ">tiktok</a>
-                        <a href={githubURL} target="_blank" rel="noopener noreferer"
-                        className="capitalize md:text-[20px] py-1 ">github</a>
-                    </nav>
-                </div>
-            </div>
-            {/* lower div */}
-            <div>
-                <p className="text-center py-4 capitalize md:pt-8
-                tracking-[.2rem] md:text-[2.5rem] md:text-olive-leaf
-                 ">&nbsp;2026 all rights reserved</p>
-            </div>
-        </section>
-    </div>
-
+    <footer id="footer" className="ft" data-8b-section="footer">
+      <div className="ft-inner">
+        <div className="ft-top" data-scroll-reveal>
+          <div className="ft-brand">
+            <p className="m-text-3 ft-tag">{t('footer.tag')}</p>
+            <a className="m-link" href="mailto:vincentfrank5432@gmail.com">vincentfrank5432@gmail.com</a>
+            <a className="m-link" href="tel:+255766355608">+255 766 355 608</a>
+          </div>
+          <nav aria-label={t('footer.sections')}>
+            <p className="m-text-3 ft-nav-label">{t('footer.sections')}</p>
+            <ul className="ft-links m-text" data-8b-items=":scope > li">
+              {links.map(([key, href]) => (
+                <li key={href}><Link className="m-link" to={href}>{t(key)}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label={t('footer.help')}>
+            <p className="m-text-3 ft-nav-label">{t('footer.help')}</p>
+            <ul className="ft-links ft-social m-text" data-8b-items=":scope > li">
+              {socials.map(([label, href]) => (
+                <li key={href}>
+                  <a className="m-link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <p className="m-text-2 ft-word" data-scroll-reveal style={{ '--len': '13' } as CSSProperties}>
+          <span className="ft-a">vinjo</span><span className="ft-b">solutions</span>
+        </p>
+        <div className="ft-bottom m-text-3" data-scroll-reveal>
+          <span>{t('footer.copyright')}</span>
+          <Link className="m-link" to="/">{t('footer.home')}</Link>
+        </div>
+      </div>
+      <div className="ghost m-text-2" aria-hidden="true"><span>vinjo</span><span>solutions</span></div>
+    </footer>
   )
-
 }
 
 export default Footer
-

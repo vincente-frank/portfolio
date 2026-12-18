@@ -1,11 +1,6 @@
-import { StrictMode } from 'react'
-import { ViteReactSSG } from 'vite-react-ssg/single-page'
+import { ViteReactSSG } from 'vite-react-ssg'
 import './index.css'
 import './i18n'
-import App from './App.tsx'
+import { routes } from './routes'
 
-export const createRoot = ViteReactSSG(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+export const createRoot = ViteReactSSG({ routes })

@@ -1,6 +1,9 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 
 export default function TemplateMotion() {
+  const { pathname } = useLocation()
+
   useEffect(() => {
     document.documentElement.classList.add('has-scroll-reveal')
 
@@ -54,7 +57,7 @@ export default function TemplateMotion() {
       observer.disconnect()
       document.documentElement.classList.remove('has-scroll-reveal')
     }
-  }, [])
+  }, [pathname])
 
   return null
 }

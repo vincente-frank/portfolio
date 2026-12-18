@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -32,7 +33,11 @@ const projects = [
 
 const projectRows = [projects, [...projects].reverse()]
 
-const Projects = () => {
+type ProjectsProps = {
+  standalone?: boolean
+}
+
+const Projects = ({ standalone = false }: ProjectsProps) => {
   const { t } = useTranslation()
   const section = useRef<HTMLElement>(null)
 
@@ -54,7 +59,11 @@ const Projects = () => {
       .from(sectionElement.querySelector('.projects-kicker'), { opacity: 0, y: 30, duration: 0.6 })
       .from(sectionElement.querySelector('.projects-title'), { opacity: 0, y: 40, duration: 0.6 }, '-=0.25')
       .from(sectionElement.querySelector('.projects-copy'), { opacity: 0, y: 40, duration: 0.6 }, '-=0.25')
-      .from(sectionElement.querySelectorAll('.projects-marquee'), { opacity: 0, y: 30, duration: 0.7, stagger: 0.15 }, '-=0.2')
+      .from(
+        sectionElement.querySelectorAll('.projects-marquee, .projects-grid-item'),
+        { opacity: 0, y: 30, duration: 0.7, stagger: 0.15 },
+        '-=0.2',
+      )
   }, { scope: section })
 
   return (
@@ -80,60 +89,83 @@ const Projects = () => {
           <p className="tracking-wide projects-description">
             {t('projects.description')}
           </p>
-          <a href="#together" className="inline-block bg-olive-leaf px-2 py-1 rounded-[.3rem] font-thin project-link">
+          <Link to="/contact#contact" className="inline-block bg-olive-leaf px-2 py-1 rounded-[.3rem] font-thin project-link">
             {t('projects.startProject')}
-          </a>
+          </Link>
         </div>
       </div>
 
-      <div className="projects-marquees"       aria-label={t('projects.featured')}>
-        {projectRows.map((row, rowIndex) => (
-          <div
-            className={`projects-marquee projects-marquee--${rowIndex + 1}`}
-            key={`row-${rowIndex + 1}`}
-            role="region"
-            aria-label={t('projects.row', { number: rowIndex + 1 })}
-          >
-            <div className="projects-marquee-track">
-              {[0, 1].map(copyIndex => (
-                <ul
-                  className="projects-marquee-group"
-                  key={`row-${rowIndex + 1}-copy-${copyIndex + 1}`}
-                  aria-hidden={copyIndex === 1}
-                >
-                  {row.map(project => (
-                    <li className="projects-marquee-item" key={`${copyIndex}-${project.href}`}>
-                      <a
-                        className="projects-card"
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={t('projects.visit', { title: t(project.titleKey) })}
-                        tabIndex={copyIndex === 1 ? -1 : undefined}
-                      >
-                        <img
-                          className="projects-card-image"
-                          src={project.image}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span className="projects-card-overlay" aria-hidden="true" />
-                        <span className="projects-card-content">
-                          <span className="projects-card-title">{t(project.titleKey)}</span>
-                          <span className="projects-card-action" aria-hidden="true">
-                            <ArrowUpRight />
+      {standalone ? (
+        <ul className="projects-grid" aria-label={t('projects.featured')}>
+          {projects.map(project => (
+            <li className="projects-grid-item" key={project.href}>
+              <a
+                className="projects-card"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('projects.visit', { title: t(project.titleKey) })}
+              >
+                <img className="projects-card-image" src={project.image} alt="" loading="lazy" decoding="async" />
+                <span className="projects-card-overlay" aria-hidden="true" />
+                <span className="projects-card-content">
+                  <span className="projects-card-title">{t(project.titleKey)}</span>
+                  <span className="projects-card-action" aria-hidden="true"><ArrowUpRight /></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="projects-marquees" aria-label={t('projects.featured')}>
+          {projectRows.map((row, rowIndex) => (
+            <div
+              className={`projects-marquee projects-marquee--${rowIndex + 1}`}
+              key={`row-${rowIndex + 1}`}
+              role="region"
+              aria-label={t('projects.row', { number: rowIndex + 1 })}
+            >
+              <div className="projects-marquee-track">
+                {[0, 1].map(copyIndex => (
+                  <ul
+                    className="projects-marquee-group"
+                    key={`row-${rowIndex + 1}-copy-${copyIndex + 1}`}
+                    aria-hidden={copyIndex === 1}
+                  >
+                    {row.map(project => (
+                      <li className="projects-marquee-item" key={`${copyIndex}-${project.href}`}>
+                        <a
+                          className="projects-card"
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={t('projects.visit', { title: t(project.titleKey) })}
+                          tabIndex={copyIndex === 1 ? -1 : undefined}
+                        >
+                          <img
+                            className="projects-card-image"
+                            src={project.image}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span className="projects-card-overlay" aria-hidden="true" />
+                          <span className="projects-card-content">
+                            <span className="projects-card-title">{t(project.titleKey)}</span>
+                            <span className="projects-card-action" aria-hidden="true">
+                              <ArrowUpRight />
+                            </span>
                           </span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ))}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

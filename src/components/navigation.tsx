@@ -1,127 +1,119 @@
-import { useGSAP } from "@gsap/react"
-import gsap from "gsap"
-import { MenuIcon, XIcon } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from 'react'
+import { Languages } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
+const navigation = [
+  { to: '/', key: 'nav.home' },
+  { to: '/about', key: 'nav.about' },
+  { to: '/services', key: 'nav.services' },
+  { to: '/works', key: 'nav.works' },
+  { to: '/faq', key: 'nav.faq' },
+  { to: '/contact', key: 'nav.contact' },
+]
 
+function Navigation() {
+  const { t, i18n } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const button = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
 
-const Navigation = () => {
-
-    const [menu, setMenu] = useState<boolean>(false)
-
-    function navAnimation ():gsap.core.Timeline {
-        const nav = document.querySelectorAll(".nav")
-        const duration = 0.7
-        const timeline = gsap.timeline()
-        .from(nav, {y:-80, duration:duration, ease:"none"})
-        return timeline;
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const current = window.scrollY
+      if (Math.abs(current - last) < 4) return
+      setHidden(current > last && current > 140)
+      last = current
     }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
-    useGSAP ( ()=> { navAnimation() }, [] )
+  useEffect(() => {
+    if (open) menu.current?.querySelector<HTMLElement>('a')?.focus()
+  }, [open])
+
+  const close = (restoreFocus = true) => {
+    setOpen(false)
+    if (restoreFocus) button.current?.focus()
+  }
+
+  const toggleLanguage = () => {
+    const language = i18n.resolvedLanguage === 'sw' ? 'en' : 'sw'
+    window.localStorage.setItem('site-language', language)
+    void i18n.changeLanguage(language)
+  }
 
   return (
-
-    <div>
-        {/* navigation on smaller screens */}
-        <section className="h-14 bg-dusty-grey/10 flex items-center
-        justify-between px-2 rounded-[.5rem] backdrop-blur-3xl border
-        md:hidden border-khaki-beige m-0 fixed top-3 left-6 right-6
-        z-10 mt-6 nav ">
-            {/* logo div */}
-            <div>
-                <h1 className="font-glitch tracking-widest
-                text-lg text-dusty-grey ">
-                    <span className="text-[1.4rem]">v</span>
-                    <span>injo.</span>
-                </h1>
-            </div>
-            {/* changing icons logic div */}
-            <div className="bg-charcoal-brown rounded-full
-            text-dusty-grey p-2 ">
-                { menu ? (
-                    <XIcon onClick={ ()=> setMenu(!menu) }
-                    className="cursor-pointer size-6 " />
-                ):(
-                    <MenuIcon onClick={ ()=> setMenu(!menu) }
-                    className="cursor-pointer size-6 " />
-                ) }
-            </div>
-        </section>
-        {/* navigation drawer to smaller screen devices */}
-        { menu && (
-            <div className="bg-charcoal-brown/20 h-auto border-b z-10
-            border-khaki-beige fixed top-[5.9rem] left-6 right-6
-            backdrop-blur-3xl ">
-                <nav className="flex flex-col items-start justify-start
-                p-6 text-dusty-grey capitalize ">
-                    <a href="#hero" onClick={ ()=> setMenu(!menu) }
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] py-1 ">home</a>
-                    <a href="#services" onClick={ ()=> setMenu(!menu) }
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] py-1 ">services</a>
-                    <a href="#projects" onClick={ ()=> setMenu(!menu) }
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] py-1 ">works</a>
-                    <a href="#faq" onClick={ ()=> setMenu(!menu) }
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] py-1 ">faq</a>
-                    <a href="#footer" onClick={ ()=> setMenu(!menu) }
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] py-1 ">get in touch</a>
-                    <a href="#together" onClick={ ()=> setMenu(!menu) }
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] bg-charcoal-brown px-2 py-1
-                    rounded-[.3rem] saturate-200
-                    my-3 ">start a project</a>
-                </nav>
-            </div>
-        ) }
-
-        {/* navigation on medium to larger screens */}
-        <section className="bg-dusty-grey/10 md:flex items-center
-        justify-between px-3 rounded-[.5rem] backdrop-blur-xl hidden
-        m-0 border border-khaki-beige text-dusty-olive fixed left-6
-        right-6 z-10 nav h-16 ">
-            {/* logo div */}
-            <div>
-                <h1 className="font-glitch tracking-widest
-                text-lg text-dusty-grey ">
-                    <span className="text-[1.4rem]">v</span>
-                    <span>injo.</span>
-                </h1>
-            </div>
-            {/* navigation div */}
-            <div>
-                <nav className="flex items-center justify-center gap-6
-                p-6 text-dusty-olive capitalize ">
-                    <a href="#hero"
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] ">home</a>
-                    <a href="#services"
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] ">services</a>
-                    <a href="#projects"
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] ">works</a>
-                    <a href="#faq"
-                    className="font-black tracking-wide font-ubuntu
-                    text-[20px] uppercase ">faq</a>
-                </nav>
-            </div>
-            {/* contact me div */}
-            <div className="flex gap-6 items-center ">
-                <a href="#together"
-                className="font-black tracking-wide font-ubuntu
-                text-[20px] bg-charcoal-brown px-2 py-1
-                rounded-[.3rem] saturate-200
-                my-3 ">start a project</a>
-            </div>
-        </section>
-    </div>
-
+    <header
+      id="nav"
+      className={hidden ? 'nav is-hidden' : 'nav'}
+      data-8b-section="navigation"
+      onFocus={() => setHidden(false)}
+    >
+      <Link className="nav__logo" to="/" aria-label={t('nav.logo')} onClick={() => close(false)}>
+        <span className="nav__mark" aria-hidden="true" />
+      </Link>
+      <button
+        className="m-icon nav__language"
+        type="button"
+        onClick={toggleLanguage}
+        aria-label={t('nav.switchLanguage')}
+        title={t('nav.switchLanguage')}
+      >
+        <Languages aria-hidden="true" />
+      </button>
+      <button
+        className="m-btn-3 nav__menu"
+        type="button"
+        aria-expanded={open}
+        aria-controls="menu"
+        ref={button}
+        onClick={() => setOpen(true)}
+      >
+        <span className="m-btn-3__label">{t('nav.menu')}</span>
+      </button>
+      <div
+        className="menu"
+        id="menu"
+        hidden={!open}
+        ref={menu}
+        onKeyDown={event => {
+          if (event.key === 'Escape') close()
+        }}
+      >
+        <span className="menu__rule" aria-hidden="true" />
+        <div className="menu__top">
+          <button className="m-icon menu__close" type="button" aria-label={t('nav.closeMenu')} onClick={() => close()}>
+            <svg className="m-icon__glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
+          </button>
+        </div>
+        <nav aria-label={t('nav.main')}>
+          <ul className="menu__list" data-8b-items=":scope > li">
+            {navigation.map(link => (
+              <li key={link.to}>
+                <Link className="m-link-3" to={link.to} onClick={() => close(false)}>
+                  {t(link.key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="menu__foot">
+          <p className="m-text-3">
+            <a className="m-link" href="mailto:vincentfrank5432@gmail.com">vincentfrank5432@gmail.com</a>
+          </p>
+          <p className="m-text-3">
+            <a className="m-link" href="tel:+255766355608">+255 766 355 608</a>
+          </p>
+        </div>
+      </div>
+    </header>
   )
-
 }
 
 export default Navigation

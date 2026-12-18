@@ -4,9 +4,9 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Production build and SEO
 
-`npm run build` type-checks the app and statically renders the single-page homepage into `dist/`. Deploy the contents of `dist/`; the crawler-facing `robots.txt` and `sitemap.xml` are copied from `public/`. Keep section anchors out of the sitemap because they are not separate pages.
+`npm run build` type-checks the app and statically renders the home, about, services, works, FAQ, and contact routes into nested directories in `dist/`. Deploy the contents of `dist/` and configure the host to serve each route's `index.html`. The crawler-facing `robots.txt` and `sitemap.xml` are copied from `public/`; keep section anchors out of the sitemap because they are not separate pages.
 
-The canonical host is `https://vinjosolutions.com/`. Configure HTTPS and hostname redirects in the hosting or DNS provider; this repository does not contain deployment-specific redirect rules.
+The canonical host is `https://vinjosolutions.com/`. Page titles, descriptions, canonical URLs, and social metadata are rendered per route. Configure HTTPS and hostname redirects in the hosting or DNS provider; this repository does not contain deployment-specific redirect rules. Submit `https://vinjosolutions.com/sitemap.xml` in Google Search Console after deployment.
 
 Currently, two official plugins are available:
 

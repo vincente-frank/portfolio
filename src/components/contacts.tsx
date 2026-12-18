@@ -1,219 +1,114 @@
-import { useForm } from "@formspree/react"
-import { useGSAP } from "@gsap/react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { useEffect, useRef, useState } from "react"
+import { useForm } from '@formspree/react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
 
+function Contacts() {
+  const { t } = useTranslation()
+  const [state, handleSubmit] = useForm('xnpdodar')
+  const [searchParams] = useSearchParams()
+  const formRef = useRef<HTMLFormElement>(null)
+  const [showSuccess, setShowSuccess] = useState(false)
+  const serviceNumber = searchParams.get('service')?.match(/^item([1-5])$/)?.[1]
+  const selectedService = serviceNumber ? t(`services.item${serviceNumber}`) : ''
 
-
-gsap.registerPlugin(ScrollTrigger)
-
-const Contacts = () => {
-
-    // form spree configuration
-    const [state, handleSubmit] = useForm('xnpdodar');
-    const formRef = useRef<HTMLFormElement>(null);
-    const [showSuccess, setShowSuccess] = useState(false);
-
-    useEffect( ()=> {
-      if (state.succeeded) {
-        formRef.current?.reset();
-
-        const showTimer = setTimeout(() => setShowSuccess(true), 0);
-        const hideTimer = setTimeout(() => {
-            setShowSuccess(false);
-        }, 3000);
-
-        return () => {
-          clearTimeout(showTimer);
-          clearTimeout(hideTimer);
-        };
-
-      }
-    }, [state.succeeded]);
-
-
-    function contactAnimation ():gsap.core.Timeline {
-        const constactSection = document.querySelector(".contact")
-        const title = document.querySelector(".contact-title")
-        const description = document.querySelector(".contact-description")
-        const contactImage = document.querySelector(".image-div")
-        const contactForm = document.querySelector(".contact-form")
-        const duration = 0.7
-        gsap.defaults({duration: duration})
-        const matchmedia = gsap.matchMedia()
-        const contactTimeline = gsap.timeline()
-        .from(title, {opacity: 0, scale:0.3, xPercent:-250, ease:"back", duration:1})
-        .from(description, {opacity: 0, y:80, ease:"bounce"})
-        
-        // mobile view animation
-        matchmedia.add( "(max-width: 799px) ", ()=> {
-            contactTimeline.from(contactImage, {opacity: 0, y:80, scale:0.3, ease:"back"})
-            contactTimeline.from(contactForm, {opacity: 0, x:80, scale:0.3, ease:"back"})
-        } )
-
-        // desktop view animation
-        matchmedia.add( " (min-width: 800px) ", ()=> {
-            contactTimeline.from(contactImage, {opacity: 0, y:80, scale:0.3, ease:"back"})
-            contactTimeline.from(contactForm, {opacity: 0, x:80, scale:0.3, ease:"back"},"<")
-        } );
-
-        // scroll triggered animation
-        ScrollTrigger.create({
-            animation: contactTimeline,
-            trigger: constactSection,
-            start: "top 80%",
-            end: "bottom 10%",
-            toggleActions: "restart none none reverse"
-        })
-        
-        return contactTimeline;
+  useEffect(() => {
+    if (!state.succeeded) return
+    formRef.current?.reset()
+    const showTimer = window.setTimeout(() => setShowSuccess(true), 0)
+    const hideTimer = window.setTimeout(() => setShowSuccess(false), 3000)
+    return () => {
+      window.clearTimeout(showTimer)
+      window.clearTimeout(hideTimer)
     }
+  }, [state.succeeded])
 
-    useGSAP ( ()=> { contactAnimation() }, [] )
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    void handleSubmit(event)
+  }
 
   return (
-
-    <div>
-
-      {/* SVG clip definition */}
-      <svg
-        className="absolute h-0 w-0"
-        aria-hidden="true"
-      >
-        <defs>
-          <clipPath
-            id="heroBlob"
-            clipPathUnits="objectBoundingBox"
-          >
-            <path
-              d="
-                M 0.18 0.07
-                C 0.38 0.00, 0.72 0.00, 0.88 0.07
-                C 1.00 0.14, 1.00 0.30, 0.97 0.43
-                C 0.93 0.56, 0.78 0.63, 0.66 0.73
-                C 0.57 0.81, 0.48 0.93, 0.38 1.00
-                C 0.24 1.00, 0.13 0.86, 0.09 0.68
-                C 0.05 0.50, 0.10 0.27, 0.18 0.07
-                Z
-              "
-            />
-          </clipPath>
-        </defs>
-      </svg>
-
-        {/* contacts section */}
-        <section id="contacts"
-        className="min-h-screen h-auto p-6 text-dusty-grey contact ">
-        {/* heading */}
-        <h2 className="font-ubuntu font-black pt-12 pb-3 text-[26px]
-        lowercase tracking-widest text-left contact-title
-        "> [ 04 / contacts] </h2>
-        {/* about description */}
-        <p className="pt-3 pb-16 tracking-widest leading-[2rem]
-        text-left text-[18px] md:pr-[38rem] md:text-[24px]
-         md:leading-[3rem] contact-description ">
-        Have a project in mind or a question for our team?
-        Send us a message and we will get back to you
-        within a minute.
-        </p>
-
-        {/* contacts div container */}
-        <div className="grid grid-cols-1 items-start gap-6
-        md:grid-cols-2 md:gap-x-16 ">
-
-        {/* the image content div */}
-        <div className="relative w-full -ml-[5%] image-div">
-            <div
-            className="aspect-[1.1/1] w-full"
-            style={{
-            clipPath: "url(#heroBlob)",
-            }}
-            >
-                <img
-                src="/vinjo-logo.svg"
-                alt="Creative developer working"
-                className="h-full w-full object-cover"
-                />
-            </div>
-
+    <section id="contact" className="ct" data-8b-section="contact">
+      <span id="contacts" className="contact-anchor" aria-hidden="true" />
+      <h2 className="m-text-2 ct-h">
+        <span className="l-a text-lg md:text-3xl" data-scroll-reveal>{t('contact.heading')}</span>
+      </h2>
+      <p className="m-text ct-intro pb-6" data-scroll-reveal>
+        {t('contact.introFirst')}<br />
+        {t('contact.introSecond')}
+      </p>
+      <div className="ct-grid">
+        <span className="l-rule ct-rule" aria-hidden="true" />
+        <div className="ct-lines" data-8b-items=":scope > div">
+          <div data-8b-motion="post" data-8b-enter="90%">
+            <p className="m-text-3">{t('contact.email')}</p>
+            <a className="m-link" href="mailto:vincentfrank5432@gmail.com">vincentfrank5432@gmail.com</a>
+          </div>
+          <div data-8b-motion="post" data-8b-enter="90%">
+            <p className="m-text-3">{t('contact.phone')}</p>
+            <a className="m-link" href="tel:+255766355608">+255 766 355 608</a>
+          </div>
         </div>
-                
-        {/* contact form div */}
-        <div className="contact-form">
-            <form ref={formRef} onSubmit={handleSubmit}>
-            {/* name */}
-            <label htmlFor="name"
-            className='font-nunito uppercase flex flex-col gap-y-3 py-3 border-b
-            border-khaki-beige tracking-widest '
-            >your name
-            <input type="text" placeholder='Frank Vincent'
-            required name="name"
-            className='outline-none border-none
-            placeholder:text-olive-leaf px-2 py-1 '
-            />
+        <div className="ct-right" id="contact-form" data-scroll-reveal>
+          <form ref={formRef} className="ct-form" onSubmit={submit}>
+            <label className="m-field">
+              <span className="m-field__label">{t('contact.name')}</span>
+              <input
+                className="m-field__input"
+                type="text"
+                placeholder={t('contact.namePlaceholder')}
+                autoComplete="name"
+                required
+                name="name"
+              />
             </label>
-            {/* phone number */}
-            <label htmlFor="phone"
-            className='font-nunito uppercase flex flex-col gap-y-3 py-3 border-b
-            border-khaki-beige tracking-widest '
-            >phone number
-            <input type="tel" placeholder='+2557 66 355 608'
-            required name="phone"
-            className='outline-none border-none
-            placeholder:text-olive-leaf px-2 py-1 '
-            />
+            <label className="m-field">
+              <span className="m-field__label">{t('contact.phoneNumber')}</span>
+              <input
+                className="m-field__input"
+                type="tel"
+                placeholder={t('contact.phonePlaceholder')}
+                autoComplete="tel"
+                required
+                name="phone"
+              />
             </label>
-            {/* email */}
-            <label htmlFor="email"
-            className='font-nunito uppercase flex flex-col gap-y-3 pt-8 border-b
-            border-khaki-beige tracking-wide'
-            >email address
-            <input type="email" placeholder='franknjolowelo@gmail.com'
-            required name="email"
-            className='outline-none border-none
-            placeholder:text-olive-leaf px-2 py-1 '/>
+            <label className="m-field ct-wide">
+              <span className="m-field__label">{t('contact.emailAddress')}</span>
+              <input
+                className="m-field__input"
+                type="email"
+                placeholder={t('contact.emailPlaceholder')}
+                autoComplete="email"
+                required
+                name="email"
+              />
             </label>
-            {/* message */}
-            <div>
-            <p className='font-nunito uppercase pt-8 tracking-wide pb-2
-            '> project specifications</p>
-            <textarea name="message" id="message" cols={8} rows={5} required
-            placeholder='Tell us about the project type, it requirements and aesthetic expectations...'
-            className='border-b border-khaki-beige w-full px-2 py-1
-            placeholder:text-olive-leaf outline-none '
-            />
+            <label className="m-field ct-wide">
+              <span className="m-field__label">{t('contact.specifications')}</span>
+              <textarea
+                className="m-field__input"
+                name="message"
+                rows={5}
+                required
+                defaultValue={selectedService ? `${t('contact.serviceInterest')}: ${selectedService}\n\n` : undefined}
+                placeholder={t('contact.specificationsPlaceholder')}
+              />
+            </label>
+            <div className="ct-send">
+              <button className="m-btn" type="submit" disabled={state.submitting}>
+                <span className="m-btn__label">
+                  {state.submitting ? t('contact.sending') : t('contact.send')}
+                </span>
+              </button>
+              {showSuccess && <p className="m-text-3 ct-thanks" role="status">{t('contact.success')}</p>}
+              {state.errors && <p className="m-text-3" role="alert">{t('contact.error')}</p>}
             </div>
-            {/* success message */}
-            {showSuccess && (
-            <div>
-              <p>
-              Message sent successfully, we'll call you shortly.
-              </p>
-            </div>
-            )}
-
-            {/* error handling */}
-            {state.errors && (
-              <div>
-                <p>Something went wrong. Please try again.</p>
-              </div>
-            )}
-
-            {/* send button */}
-            <button type="submit" disabled={state.submitting}
-            className='mt-4 bg-dusty-grey text-charcoal-brown px-2 py-1 mb-6
-            rounded-[.5rem] font-black font-mono capitalize cursor-pointer '
-            > {state.submitting?"Sending...":"Send message"} </button>
-            </form>
+          </form>
         </div>
-        </div>
-        </section>
-    </div>
-
+      </div>
+    </section>
   )
-
 }
 
 export default Contacts
-
