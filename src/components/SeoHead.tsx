@@ -26,7 +26,8 @@ function SeoHead({ page }: { page: SeoPage }) {
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="robots" content="index, follow" />
-      {page !== 'home' && <link rel="canonical" href={canonicalUrl} />}
+      {/* {page !== 'home' && <link rel="canonical" href={canonicalUrl} />} */}
+      <link rel="canonical" href={canonicalUrl} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Vinjo Solutions" />
       <meta property="og:title" content={title} />
